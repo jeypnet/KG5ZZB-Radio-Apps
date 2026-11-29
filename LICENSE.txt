@@ -1,5 +1,5 @@
-KG5ZZB Radio Apps (KG5ZZB SDR Airband Receiver, KG5ZZB Shortwave Receiver)
-Copyright (C) 2026 KG5ZZB. All rights reserved.
+RAQIA radio apps (RAQIA SDR Airband Scanner, RAQIA Shortwave Receiver)
+Copyright (C) 2026 RAQIA. All rights reserved.
 
 The apps are freeware. You may download, install and use them free of charge, for
 personal and non-commercial use. Exception: the KG5ZZB SDR Airband Receiver from version

@@ -1,6 +1,6 @@
 # Third-party components
 
-The KG5ZZB Radio Apps include the following open-source components and data. Each remains
+The RAQIA radio apps include the following open-source components and data. Each remains
 under its own license. Where a license requires source code to be available, it is linked here.
 
 ## Libraries shipped with the apps
