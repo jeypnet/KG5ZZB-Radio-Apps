@@ -1,6 +1,6 @@
 <div align="center">
 
-# 📻 KG5ZZB Radio Apps
+# 📻 RAQIA Radio Apps
 
 **Radio receivers for an inexpensive RTL-SDR USB dongle.**<br>
 Hear pilots and air traffic control, see the planes around you on a map and read the messages they send:<br>
@@ -8,20 +8,20 @@ all from your own antenna, offline, in one app.
 
 <br>
 
-[![Download the latest Airband Receiver for Windows](https://img.shields.io/badge/⬇_Download-Latest_version_·_Windows-0369A1?style=for-the-badge)](https://kg5zzb.jeyp.net/download?os=windows)
-[![macOS](https://img.shields.io/badge/⬇_macOS-Apple_silicon_·_Intel-333?style=for-the-badge&logo=apple)](https://kg5zzb.jeyp.net/download)
-[![Linux](https://img.shields.io/badge/⬇_Linux-64--bit-333?style=for-the-badge&logo=linux&logoColor=white)](https://kg5zzb.jeyp.net/download)
+[![Download the latest RAQIA SDR Airband Scanner for Windows](https://img.shields.io/badge/⬇_Download-Latest_version_·_Windows-0369A1?style=for-the-badge)](https://raqia.jeyp.net/download?os=windows)
+[![macOS](https://img.shields.io/badge/⬇_macOS-Apple_silicon_·_Intel-333?style=for-the-badge&logo=apple)](https://raqia.jeyp.net/download)
+[![Linux](https://img.shields.io/badge/⬇_Linux-64--bit-333?style=for-the-badge&logo=linux&logoColor=white)](https://raqia.jeyp.net/download)
 <br><br>
 
-<a href="https://kg5zzb.jeyp.net/updates?from=github"><img src="docs/images/email-updates-signup.png" alt="Get new versions by email: sign up free" width="100%"></a>
+<a href="https://raqia.jeyp.net/updates?from=github"><img src="docs/images/email-updates-signup.png" alt="Get new versions by email: sign up free" width="100%"></a>
 
-[![Support](https://img.shields.io/badge/💬_Report_a_problem-555?style=for-the-badge)](https://kg5zzb.jeyp.net/support) [![Connect on LinkedIn](https://img.shields.io/badge/Connect_on_LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/jeypnet/)
+[![Support](https://img.shields.io/badge/💬_Report_a_problem-555?style=for-the-badge)](https://raqia.jeyp.net/support) [![Connect on LinkedIn](https://img.shields.io/badge/Connect_on_LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/jeypnet/)
 <br>
-**Free download** · Windows · macOS · Linux · Android phones, tablets & TV · English · Español · 中文 · 日本語 · no install · [release notes](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/tag/airband-v1.0.9)
+**Free download** · Windows · macOS · Linux · Android phones, tablets & TV · English · Español · 中文 · 日本語 · no install · [release notes](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/tag/airband-v1.0.10)
 
 ✅ **Works with RTL-SDR Blog V2, V3 and V4, Nooelec NESDR** and every RTL-SDR with an R820T, R820T2, R828D or R860 tuner · [all receivers](#-compatible-receivers)
 
-[![Shortwave Receiver: coming soon](https://img.shields.io/badge/Shortwave_Receiver-coming_soon-555?style=for-the-badge)](#-kg5zzb-shortwave-receiver-coming-soon)
+[![Shortwave Receiver: coming soon](https://img.shields.io/badge/Shortwave_Receiver-coming_soon-555?style=for-the-badge)](#-raqia-shortwave-receiver-coming-soon)
 
 [![All releases](docs/images/latest-version.svg)](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/latest)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white)
@@ -32,11 +32,11 @@ all from your own antenna, offline, in one app.
 
 </div>
 
-[![KG5ZZB SDR Airband Receiver 1.0: favourites and busy channels, airport buttons, live plane map, plane messages in plain words, in four languages](docs/images/airband-v1-hero-free.png)](docs/images/airband-v1-hero-free.png)
+[![RAQIA SDR Airband Scanner: favourites and busy channels, airport buttons, live plane map, plane messages in plain words, in four languages](docs/images/airband-v1-hero-free.png)](docs/images/airband-v1-hero-free.png)
 
 ---
 
-## ✈ KG5ZZB SDR Airband Receiver
+## ✈ RAQIA SDR Airband Scanner
 
 **Made just for airband:** a real scanner, the live plane map and plane messages in plain English, in one simple app. No plugins, no extra programs.
 
@@ -91,11 +91,15 @@ One button makes pilots easier to understand. It was tuned by ear on real pilot 
 | [![Scanner and map side by side](docs/images/map-voice.png)](docs/images/map-voice.png) | [![Map and messages side by side](docs/images/map-messages.png)](docs/images/map-messages.png) |
 | The scanner on the left, the planes on the right. | The planes and their messages, both live. |
 
+### New in 1.0.10
+- **🏷 A new name: RAQIA SDR Airband Scanner** (it was KG5ZZB SDR Airband Receiver). Same app; your settings and full-version key carry over. New website: [raqia.jeyp.net](https://raqia.jeyp.net).
+
 ### New in 1.0.9
 - **🎧 A much cleaner CLEAR VOICE:** the hiss between words is almost gone, even on weak, distant planes, and voices stay natural.
 - **➕ Add your own frequencies** to the channel list (25 kHz and 8.33 kHz), marked MINE.
 - **📻 HackRF One support (beta).**
 - **Squelch on the S-meter scale**, the version number in the window title, and status messages you can select and copy.
+- **📱📺 Android 1.0.9 (RAQIA Airband):** the new CLEAR VOICE and your own frequencies on phones, tablets and Android TV too.
 
 ### New in 1.0.7
 - **✉ Message cards that say what each message is:** long messages sent in several parts are joined into one card, with one card per flight.
@@ -123,19 +127,19 @@ One button makes pilots easier to understand. It was tuned by ear on real pilot 
 
 Earlier versions: see the [release notes](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases).
 
-[![Get new versions by email: sign up free](docs/images/email-updates-signup.png)](https://kg5zzb.jeyp.net/updates?from=github)
+[![Get new versions by email: sign up free](docs/images/email-updates-signup.png)](https://raqia.jeyp.net/updates?from=github)
 
 ### ⬇ Downloads for every system
 
 | System | Version | Download |
 |---|---|---|
-| 🪟 **Windows 10 / 11** (64-bit) | **1.0.9** · free | **[KG5ZZB-SDR-Airband-Receiver-1.0.9-windows-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.9/KG5ZZB-SDR-Airband-Receiver-1.0.9-windows-x64.zip)** |
-| 🍎 **macOS** 12+, Apple silicon (M1–M4) | **1.0.9** · free | **[KG5ZZB-SDR-Airband-Receiver-1.0.9-macos-arm64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.9/KG5ZZB-SDR-Airband-Receiver-1.0.9-macos-arm64.zip)** |
-| 🍎 **macOS** 12+, Intel | **1.0.9** · free | **[KG5ZZB-SDR-Airband-Receiver-1.0.9-macos-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.9/KG5ZZB-SDR-Airband-Receiver-1.0.9-macos-x64.zip)** |
-| 🐧 **Linux** 64-bit, with a desktop | **1.0.9** · free | **[KG5ZZB-SDR-Airband-Receiver-1.0.9-linux-x64.tar.gz](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.9/KG5ZZB-SDR-Airband-Receiver-1.0.9-linux-x64.tar.gz)** |
-| 📱📺 **Android** 8.0+: phone, tablet or Android TV, with USB | **1.0.6** · free | **[KG5ZZB-Airband-Android-1.0.6.apk](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-android-v1.0.6/KG5ZZB-Airband-Android-1.0.6.apk)** |
+| 🪟 **Windows 10 / 11** (64-bit) | **1.0.10** · free | **[RAQIA-SDR-Airband-Scanner-1.0.10-windows-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.10/RAQIA-SDR-Airband-Scanner-1.0.10-windows-x64.zip)** |
+| 🍎 **macOS** 12+, Apple silicon (M1–M4) | **1.0.10** · free | **[RAQIA-SDR-Airband-Scanner-1.0.10-macos-arm64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.10/RAQIA-SDR-Airband-Scanner-1.0.10-macos-arm64.zip)** |
+| 🍎 **macOS** 12+, Intel | **1.0.10** · free | **[RAQIA-SDR-Airband-Scanner-1.0.10-macos-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.10/RAQIA-SDR-Airband-Scanner-1.0.10-macos-x64.zip)** |
+| 🐧 **Linux** 64-bit, with a desktop | **1.0.10** · free | **[RAQIA-SDR-Airband-Scanner-1.0.10-linux-x64.tar.gz](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.10/RAQIA-SDR-Airband-Scanner-1.0.10-linux-x64.tar.gz)** |
+| 📱📺 **Android** 8.0+: phone, tablet or Android TV, with USB | **1.0.9** · free | **[RAQIA-Airband-Android-1.0.9.apk](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-android-v1.0.9/RAQIA-Airband-Android-1.0.9.apk)** |
 
-- **Windows:** unzip the whole folder and run `KG5ZZB-SDR-Airband-Receiver.exe`. A brand-new dongle: press **🔧 Set up dongle** once. If Windows says "Windows protected your PC", click **More info → Run anyway**.
+- **Windows:** unzip the whole folder and run `RAQIA-SDR-Airband-Scanner.exe`. A brand-new dongle: press **🔧 Set up dongle** once. If Windows says "Windows protected your PC", click **More info → Run anyway**.
 - **Mac:** move the app to Applications and open it. The app is signed and notarized by Apple; macOS asks once to confirm it was downloaded from the internet: click **Open**.
 - **Linux:** copy the included udev rule once so your user can open the dongle; steps in `README-LINUX.txt` inside the archive.
 - **Android:** one app for phones, tablets (sideways layout) and Android TV / Google TV. Needs an RTL-SDR with an R820T, R820T2, R828D or R860 tuner and a USB OTG adapter; SDRplay, Airspy and HackRF work on the desktop versions only. Every feature for the first 30 days; after that Listen and the plane map stay free. No internet permission: the app collects nothing. Install steps below.
@@ -144,19 +148,19 @@ Earlier versions: see the [release notes](https://github.com/jeypnet/KG5ZZB-Radi
 #### 📱 Installing on Android (about one minute, only the first time)
 Apps downloaded from a website instead of the Google Play Store need a few extra taps. This is Android's normal safety step for every such app.
 
-1. On the phone or tablet, tap **[KG5ZZB-Airband-Android-1.0.6.apk](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-android-v1.0.6/KG5ZZB-Airband-Android-1.0.6.apk)**. If the browser warns that the file might be harmful, tap **Download anyway**.
+1. On the phone or tablet, tap **[RAQIA-Airband-Android-1.0.9.apk](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-android-v1.0.9/RAQIA-Airband-Android-1.0.9.apk)**. If the browser warns that the file might be harmful, tap **Download anyway**.
 2. When the download finishes, tap it (in the notification, or open **Files → Downloads** and tap the file).
 3. Android says your browser isn't allowed to install apps. Tap **Settings**, switch on **Allow from this source**, then tap the back arrow and tap **Install**.
 4. Google Play Protect may ask to scan the app. Tap **Scan app** and wait a few seconds (or tap **More details → Install anyway**). Then tap **Open**.
 5. In the app, tap **Use my location** (or **Search for a city**).
-6. Plug in the dongle with the USB OTG adapter. When Android asks whether **KG5ZZB Airband** may use the USB device, tap **OK**.
+6. Plug in the dongle with the USB OTG adapter. When Android asks whether **RAQIA Airband** may use the USB device, tap **OK**.
 
 Updating later: tap the new `.apk` and **Install**; steps 3 and 4 are usually not needed again and your settings stay.
-**Android TV / Google TV:** install a downloader app from the TV's app store (or copy the `.apk` to a USB stick), open the `.apk` with it, allow that app to install unknown apps when the TV asks, then start **KG5ZZB Airband** from the home screen and plug the dongle into the TV's USB port.
+**Android TV / Google TV:** install a downloader app from the TV's app store (or copy the `.apk` to a USB stick), open the `.apk` with it, allow that app to install unknown apps when the TV asks, then start **RAQIA Airband** from the home screen and plug the dongle into the TV's USB port.
 
 All versions: [Releases](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases).
 
-[![Get new versions by email: sign up free](docs/images/email-updates-signup.png)](https://kg5zzb.jeyp.net/updates?from=github)
+[![Get new versions by email: sign up free](docs/images/email-updates-signup.png)](https://raqia.jeyp.net/updates?from=github)
 
 ### 📻 Compatible receivers
 
@@ -172,7 +176,7 @@ All versions: [Releases](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases).
 
 ---
 
-## 📻 KG5ZZB Shortwave Receiver (coming soon)
+## 📻 RAQIA Shortwave Receiver (coming soon)
 
 **Worldwide shortwave (HF, 2–26 MHz) with the same dongle**: broadcasts from around the world, weather charts, ship warnings, time stations and the famous spy and mystery stations. Pick your country once; everything else is automatic.
 
@@ -207,12 +211,12 @@ Shortwave is full of hiss, whistles, buzz and clicks, and a desktop PC next to t
 - **Shortwave Receiver:** an RTL-SDR dongle with an R820T/R820T2 tuner and a long wire antenna.
 
 ## 📬 Stay in the loop
-New versions, fixes and new KG5ZZB radio apps go out by email first. Social media may not show you every post; email always arrives.
+New versions, fixes and new RAQIA radio apps go out by email first. Social media may not show you every post; email always arrives.
 
-[![Get new versions by email: sign up free](docs/images/email-updates-signup.png)](https://kg5zzb.jeyp.net/updates?from=github)
+[![Get new versions by email: sign up free](docs/images/email-updates-signup.png)](https://raqia.jeyp.net/updates?from=github)
 
 ## 💬 Help
-Found a problem or have a question? Use the **[support form](https://kg5zzb.jeyp.net/support)**: you can attach a recording or screenshot, and it stays private. New versions by email: **[sign up here](https://kg5zzb.jeyp.net/updates?from=github)**.
+Found a problem or have a question? Use the **[support form](https://raqia.jeyp.net/support)**: you can attach a recording or screenshot, and it stays private. New versions by email: **[sign up here](https://raqia.jeyp.net/updates?from=github)**.
 
 Into ham radio, RF, SDR or aviation? **[Let's connect on LinkedIn](https://www.linkedin.com/in/jeypnet/)**. I share new radio apps, RF projects and what I learn along the way.
 
@@ -222,4 +226,3 @@ The apps are free to use. If you enjoy them, you can support them on **[Ko-fi](h
 ## 📄 License
 The apps are free to download and use. The source code is not public. See [LICENSE.txt](LICENSE.txt) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for the open-source components they include.
 
-*73 de KG5ZZB*
