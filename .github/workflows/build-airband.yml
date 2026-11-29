@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          repository: jeypnet/RAQIA-SDR-Airband-Scanner-source
+          repository: jeypnet/KG5ZZB-SDR-Airband-Receiver-source
           ref: ${{ inputs.ref }}
           ssh-key: ${{ secrets.AIRBAND_SOURCE_KEY }}
           persist-credentials: false
@@ -73,7 +73,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          repository: jeypnet/RAQIA-SDR-Airband-Scanner-source
+          repository: jeypnet/KG5ZZB-SDR-Airband-Receiver-source
           ref: ${{ inputs.ref }}
           ssh-key: ${{ secrets.AIRBAND_SOURCE_KEY }}
           persist-credentials: false
