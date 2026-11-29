@@ -25,8 +25,8 @@ HOME=$(mktemp -d); export HOME
 unset XDG_CONFIG_HOME XDG_DATA_HOME XDG_CACHE_HOME XDG_STATE_HOME
 mkdir -p "$HOME/Downloads"; cd "$HOME/Downloads"
 tar -xzf "$TAR"
-DIR=KG5ZZB-SDR-Airband-Receiver-linux-x64
-APP="$PWD/$DIR/KG5ZZB-SDR-Airband-Receiver"
+DIR=RAQIA-SDR-Airband-Scanner-linux-x64
+APP="$PWD/$DIR/RAQIA-SDR-Airband-Scanner"
 LOG="$HOME/.config/KG5ZZB-SDR-Airband-Receiver/log.txt"
 if [ -x "$APP" ]; then echo "OK: the app file is executable after unpacking"; else echo "FAIL: not executable"; exit 1; fi
 for f in README-LINUX.txt 60-kg5zzb-rtlsdr.rules LICENSE THIRD-PARTY-NOTICES.txt librnnoise.so; do
@@ -50,7 +50,7 @@ N=0
 shot() { N=$((N+1)); import -window root "$OUT/$(printf %02d $N)-$1.png"; }
 alive() {
   sleep 2; shot "$1"
-  if pgrep -f "$DIR/KG5ZZB-SDR-Airband-Receiver" >/dev/null; then echo "OK: app running after: $1"
+  if pgrep -f "$DIR/RAQIA-SDR-Airband-Scanner" >/dev/null; then echo "OK: app running after: $1"
   else echo "FAIL: app stopped after: $1"; tail -40 "$LOG" 2>/dev/null || true; tail -40 "$OUT"/stdout-*.txt; exit 1; fi
 }
 ocr() { python3 "$HERE/ocr.py" "$@"; }
@@ -58,9 +58,9 @@ titles() { xdotool search --onlyvisible --name . getwindowname %@ 2>/dev/null ||
 record() { timeout "$1" parec -d speakers.monitor --format=s16le --rate=48000 --channels=1 > "$OUT/$2.raw" || true; }
 start() { "$APP" > "$OUT/stdout-$1.txt" 2>&1 & sleep 15; }
 quit() {
-  pkill -TERM -f "$DIR/KG5ZZB-SDR-Airband-Receiver" || true
+  pkill -TERM -f "$DIR/RAQIA-SDR-Airband-Scanner" || true
   for _ in $(seq 20); do
-    pgrep -f "$DIR/KG5ZZB-SDR-Airband-Receiver" >/dev/null || { echo "OK: app closed"; return 0; }
+    pgrep -f "$DIR/RAQIA-SDR-Airband-Scanner" >/dev/null || { echo "OK: app closed"; return 0; }
     sleep 1
   done
   echo "FAIL: app did not close"; exit 1

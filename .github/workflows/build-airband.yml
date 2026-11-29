@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          repository: jeypnet/KG5ZZB-SDR-Airband-Receiver-source
+          repository: jeypnet/RAQIA-SDR-Airband-Scanner-source
           ref: ${{ inputs.ref }}
           ssh-key: ${{ secrets.AIRBAND_SOURCE_KEY }}
           persist-credentials: false
@@ -44,7 +44,7 @@ jobs:
           export DISPLAY=:99
           Xvfb :99 -screen 0 1400x900x24 &
           sleep 3
-          out/linux/KG5ZZB-SDR-Airband-Receiver &
+          out/linux/RAQIA-SDR-Airband-Scanner &
           APP=$!
           sleep 20
           import -window root linux-start.png
@@ -54,17 +54,17 @@ jobs:
           ! grep -q "library is missing" "$LOG"
       - name: Package
         run: |
-          mkdir -p pkg/KG5ZZB-SDR-Airband-Receiver-linux-x64
-          cp -r out/linux/. pkg/KG5ZZB-SDR-Airband-Receiver-linux-x64/
-          cp packaging/linux/README-LINUX.txt packaging/linux/60-kg5zzb-rtlsdr.rules packaging/icon-256.png LICENSE THIRD-PARTY-NOTICES.txt pkg/KG5ZZB-SDR-Airband-Receiver-linux-x64/
-          chmod +x pkg/KG5ZZB-SDR-Airband-Receiver-linux-x64/KG5ZZB-SDR-Airband-Receiver
-          tar -C pkg -czf KG5ZZB-SDR-Airband-Receiver-linux-x64.tar.gz KG5ZZB-SDR-Airband-Receiver-linux-x64
+          mkdir -p pkg/RAQIA-SDR-Airband-Scanner-linux-x64
+          cp -r out/linux/. pkg/RAQIA-SDR-Airband-Scanner-linux-x64/
+          cp packaging/linux/README-LINUX.txt packaging/linux/60-kg5zzb-rtlsdr.rules packaging/icon-256.png LICENSE THIRD-PARTY-NOTICES.txt pkg/RAQIA-SDR-Airband-Scanner-linux-x64/
+          chmod +x pkg/RAQIA-SDR-Airband-Scanner-linux-x64/RAQIA-SDR-Airband-Scanner
+          tar -C pkg -czf RAQIA-SDR-Airband-Scanner-linux-x64.tar.gz RAQIA-SDR-Airband-Scanner-linux-x64
       - uses: actions/upload-artifact@v7
         with:
           name: linux-x64
           retention-days: 1
           path: |
-            KG5ZZB-SDR-Airband-Receiver-linux-x64.tar.gz
+            RAQIA-SDR-Airband-Scanner-linux-x64.tar.gz
             linux-start.png
 
   macos:
@@ -73,7 +73,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          repository: jeypnet/KG5ZZB-SDR-Airband-Receiver-source
+          repository: jeypnet/RAQIA-SDR-Airband-Scanner-source
           ref: ${{ inputs.ref }}
           ssh-key: ${{ secrets.AIRBAND_SOURCE_KEY }}
           persist-credentials: false
@@ -97,10 +97,10 @@ jobs:
             ARCHFLAG=$([ "$RID" = osx-arm64 ] && echo arm64 || echo x86_64)
             bash native/rnnoise/build.sh out/$RID/librnnoise.dylib -arch $ARCHFLAG
             bash native/libusb/build-macos.sh out/$RID/libusb-1.0.0.dylib $ARCHFLAG
-            APP="pkg/$RID/KG5ZZB SDR Airband Receiver.app"
+            APP="pkg/$RID/RAQIA SDR Airband Scanner.app"
             mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
             cp -R out/$RID/. "$APP/Contents/MacOS/"
-            chmod +x "$APP/Contents/MacOS/KG5ZZB-SDR-Airband-Receiver"
+            chmod +x "$APP/Contents/MacOS/RAQIA-SDR-Airband-Scanner"
             sed "s/VERSION/$VERSION/g" packaging/macos/Info.plist > "$APP/Contents/Info.plist"
             cp icon.icns "$APP/Contents/Resources/icon.icns"
             cp packaging/macos/README-MAC.txt LICENSE THIRD-PARTY-NOTICES.txt pkg/$RID/
@@ -130,8 +130,8 @@ jobs:
           </dict></plist>
           EOF
           for RID in osx-arm64 osx-x64; do
-            APP="pkg/$RID/KG5ZZB SDR Airband Receiver.app"
-            MAIN="$APP/Contents/MacOS/KG5ZZB-SDR-Airband-Receiver"
+            APP="pkg/$RID/RAQIA SDR Airband Scanner.app"
+            MAIN="$APP/Contents/MacOS/RAQIA-SDR-Airband-Scanner"
             find "$APP/Contents/MacOS" -type f ! -path "$MAIN" -print0 |
               xargs -0 codesign --force --timestamp --options runtime -s "$IDENTITY"
             codesign --force --timestamp --options runtime --entitlements "$RUNNER_TEMP/app.entitlements" -s "$IDENTITY" "$APP"
@@ -145,7 +145,7 @@ jobs:
         run: |
           printf '%s' "$NOTARY_KEY_P8" > "$RUNNER_TEMP/notary.p8"
           for RID in osx-arm64 osx-x64; do
-            APP="pkg/$RID/KG5ZZB SDR Airband Receiver.app"
+            APP="pkg/$RID/RAQIA SDR Airband Scanner.app"
             ditto -c -k --keepParent "$APP" "$RUNNER_TEMP/notarize-$RID.zip"
             xcrun notarytool submit "$RUNNER_TEMP/notarize-$RID.zip" --key "$RUNNER_TEMP/notary.p8" \
               --key-id "$NOTARY_KEY_ID" --issuer "$NOTARY_ISSUER_ID" --wait --timeout 3h --output-format json | tee "$RUNNER_TEMP/notary-$RID.json"
@@ -155,14 +155,14 @@ jobs:
             xcrun stapler staple "$APP"
             spctl --assess --type execute --verbose=2 "$APP"
             ARCH=${RID#osx-}
-            (cd pkg/$RID && ditto -c -k --sequesterRsrc . "../../KG5ZZB-SDR-Airband-Receiver-macos-$ARCH.zip")
+            (cd pkg/$RID && ditto -c -k --sequesterRsrc . "../../RAQIA-SDR-Airband-Scanner-macos-$ARCH.zip")
           done
           rm "$RUNNER_TEMP/notary.p8"
       - name: Smoke test (libusb found, start screen, screenshot)
         run: |
           # The app ships its own libusb; make sure no Homebrew copy is used instead.
           brew uninstall --ignore-dependencies libusb 2>/dev/null || true
-          BIN="pkg/osx-arm64/KG5ZZB SDR Airband Receiver.app/Contents/MacOS/KG5ZZB-SDR-Airband-Receiver"
+          BIN="pkg/osx-arm64/RAQIA SDR Airband Scanner.app/Contents/MacOS/RAQIA-SDR-Airband-Scanner"
           "$BIN" &
           APP=$!; sleep 20
           screencapture -x macos-start.png || true
@@ -175,6 +175,6 @@ jobs:
           name: macos
           retention-days: 1
           path: |
-            KG5ZZB-SDR-Airband-Receiver-macos-arm64.zip
-            KG5ZZB-SDR-Airband-Receiver-macos-x64.zip
+            RAQIA-SDR-Airband-Scanner-macos-arm64.zip
+            RAQIA-SDR-Airband-Scanner-macos-x64.zip
             macos-start.png

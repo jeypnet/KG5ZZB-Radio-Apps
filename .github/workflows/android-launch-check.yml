@@ -1,7 +1,7 @@
 name: Android launch check
 
 # Started by hand only. Installs an Android APK on the Android emulator, starts it, opens the
-# demo and every screen, and saves screenshots and the log (logcat). Fails if the app stops.
+# no-dongle screen and every screen, and saves screenshots and the log (logcat). Fails if the app stops.
 on:
   workflow_dispatch:
     inputs:
@@ -96,10 +96,10 @@ jobs:
             python3 tap.py "Chicago, Illinois, United States"
             sleep 5
             ./check.sh 1b-city-chosen
-            # The built-in demo has no button; the check starts it with an intent extra.
-            adb shell am start -n "$(adb shell cmd package resolve-activity --brief com.kg5zzb.airband | tail -1 | tr -d '[:cntrl:]')" --ez demo true
-            sleep 30
-            ./check.sh 2-demo-listen
+            # No dongle on the emulator: the app waits for one and keeps running.
+            sleep 10
+            python3 tap.py "~Waiting for your SDR dongle"
+            ./check.sh 2-waiting-for-dongle
             python3 tap.py "Map"
             sleep 15
             ./check.sh 3-map
