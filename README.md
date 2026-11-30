@@ -91,6 +91,10 @@ One button makes pilots easier to understand. It was tuned by ear on real pilot 
 | [![Scanner and map side by side](docs/images/map-voice.png)](docs/images/map-voice.png) | [![Map and messages side by side](docs/images/map-messages.png)](docs/images/map-messages.png) |
 | The scanner on the left, the planes on the right. | The planes and their messages, both live. |
 
+### New in 1.0.11
+- **📻 Airspy receivers stay on:** on Windows, an Airspy R2 or Mini that was already running no longer makes the radio restart.
+- **Optimize no longer closes the app:** it re-tunes the receivers that are already running. Also in **Android 1.0.10**.
+
 ### New in 1.0.10
 - **🏷 A new name: RAQIA SDR Airband Scanner** (it was KG5ZZB SDR Airband Receiver). Same app; your settings and full-version key carry over. New website: [raqia.jeyp.net](https://raqia.jeyp.net).
 
@@ -133,11 +137,11 @@ Earlier versions: see the [release notes](https://github.com/jeypnet/KG5ZZB-Radi
 
 | System | Version | Download |
 |---|---|---|
-| 🪟 **Windows 10 / 11** (64-bit) | **1.0.10** · free | **[RAQIA-SDR-Airband-Scanner-1.0.10-windows-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.10/RAQIA-SDR-Airband-Scanner-1.0.10-windows-x64.zip)** |
-| 🍎 **macOS** 12+, Apple silicon (M1–M4) | **1.0.10** · free | **[RAQIA-SDR-Airband-Scanner-1.0.10-macos-arm64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.10/RAQIA-SDR-Airband-Scanner-1.0.10-macos-arm64.zip)** |
-| 🍎 **macOS** 12+, Intel | **1.0.10** · free | **[RAQIA-SDR-Airband-Scanner-1.0.10-macos-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.10/RAQIA-SDR-Airband-Scanner-1.0.10-macos-x64.zip)** |
-| 🐧 **Linux** 64-bit, with a desktop | **1.0.10** · free | **[RAQIA-SDR-Airband-Scanner-1.0.10-linux-x64.tar.gz](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.10/RAQIA-SDR-Airband-Scanner-1.0.10-linux-x64.tar.gz)** |
-| 📱📺 **Android** 8.0+: phone, tablet or Android TV, with USB | **1.0.9** · free | **[RAQIA-Airband-Android-1.0.9.apk](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-android-v1.0.9/RAQIA-Airband-Android-1.0.9.apk)** |
+| 🪟 **Windows 10 / 11** (64-bit) | **1.0.11** · free | **[RAQIA-SDR-Airband-Scanner-1.0.11-windows-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.11/RAQIA-SDR-Airband-Scanner-1.0.11-windows-x64.zip)** |
+| 🍎 **macOS** 12+, Apple silicon (M1–M4) | **1.0.11** · free | **[RAQIA-SDR-Airband-Scanner-1.0.11-macos-arm64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.11/RAQIA-SDR-Airband-Scanner-1.0.11-macos-arm64.zip)** |
+| 🍎 **macOS** 12+, Intel | **1.0.11** · free | **[RAQIA-SDR-Airband-Scanner-1.0.11-macos-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.11/RAQIA-SDR-Airband-Scanner-1.0.11-macos-x64.zip)** |
+| 🐧 **Linux** 64-bit, with a desktop | **1.0.11** · free | **[RAQIA-SDR-Airband-Scanner-1.0.11-linux-x64.tar.gz](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.11/RAQIA-SDR-Airband-Scanner-1.0.11-linux-x64.tar.gz)** |
+| 📱📺 **Android** 8.0+: phone, tablet or Android TV, with USB | **1.0.10** · free | **[RAQIA-Airband-Android-1.0.10.apk](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-android-v1.0.10/RAQIA-Airband-Android-1.0.10.apk)** |
 
 - **Windows:** unzip the whole folder and run `RAQIA-SDR-Airband-Scanner.exe`. A brand-new dongle: press **🔧 Set up dongle** once. If Windows says "Windows protected your PC", click **More info → Run anyway**.
 - **Mac:** move the app to Applications and open it. The app is signed and notarized by Apple; macOS asks once to confirm it was downloaded from the internet: click **Open**.
@@ -148,7 +152,7 @@ Earlier versions: see the [release notes](https://github.com/jeypnet/KG5ZZB-Radi
 #### 📱 Installing on Android (about one minute, only the first time)
 Apps downloaded from a website instead of the Google Play Store need a few extra taps. This is Android's normal safety step for every such app.
 
-1. On the phone or tablet, tap **[RAQIA-Airband-Android-1.0.9.apk](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-android-v1.0.9/RAQIA-Airband-Android-1.0.9.apk)**. If the browser warns that the file might be harmful, tap **Download anyway**.
+1. On the phone or tablet, tap **[RAQIA-Airband-Android-1.0.10.apk](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-android-v1.0.10/RAQIA-Airband-Android-1.0.10.apk)**. If the browser warns that the file might be harmful, tap **Download anyway**.
 2. When the download finishes, tap it (in the notification, or open **Files → Downloads** and tap the file).
 3. Android says your browser isn't allowed to install apps. Tap **Settings**, switch on **Allow from this source**, then tap the back arrow and tap **Install**.
 4. Google Play Protect may ask to scan the app. Tap **Scan app** and wait a few seconds (or tap **More details → Install anyway**). Then tap **Open**.
