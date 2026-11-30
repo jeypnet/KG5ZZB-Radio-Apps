@@ -100,16 +100,8 @@ jobs:
             sleep 10
             python3 tap.py "~Waiting for your SDR dongle"
             ./check.sh 2-waiting-for-dongle
-            python3 tap.py "Map"
-            sleep 15
-            ./check.sh 3-map
-            python3 tap.py "Messages"
-            sleep 15
-            ./check.sh 4-messages
-            python3 absent.py "in the full version" "Get the full version"
-            python3 tap.py "Listen"
-            sleep 10
-            ./check.sh 5-listen-again
+            # The Listen, Map and Messages tabs appear once a dongle is plugged in.
+            python3 absent.py "Map" "Messages" "in the full version" "Get the full version"
             adb shell input keyevent KEYCODE_HOME
             sleep 3
             adb shell monkey -p com.kg5zzb.airband -c android.intent.category.LAUNCHER 1
