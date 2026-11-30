@@ -17,7 +17,7 @@ all from your own antenna, offline, in one app.
 
 [![Support](https://img.shields.io/badge/💬_Report_a_problem-555?style=for-the-badge)](https://raqia.jeyp.net/support) [![Connect on LinkedIn](https://img.shields.io/badge/Connect_on_LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/jeypnet/)
 <br>
-**Free download** · Windows · macOS · Linux · Android phones, tablets & TV · English · Español · 中文 · 日本語 · no install · [release notes](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/tag/airband-v1.0.10)
+**Free download** · Windows · macOS · Linux · Android phones, tablets & TV · English · Español · 中文 · 日本語 · no install · [release notes](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/tag/airband-v1.0.12)
 
 ✅ **Works with RTL-SDR Blog V2, V3 and V4, Nooelec NESDR** and every RTL-SDR with an R820T, R820T2, R828D or R860 tuner · [all receivers](#-compatible-receivers)
 
@@ -91,6 +91,14 @@ One button makes pilots easier to understand. It was tuned by ear on real pilot 
 | [![Scanner and map side by side](docs/images/map-voice.png)](docs/images/map-voice.png) | [![Map and messages side by side](docs/images/map-messages.png)](docs/images/map-messages.png) |
 | The scanner on the left, the planes on the right. | The planes and their messages, both live. |
 
+### New in 1.0.12: a better plane map
+- **Colours by altitude:** low planes orange, the highest purple, with a small Low–High scale. **Map ▾** switches back to colours by type.
+- **Short tags, full card on demand:** each plane shows its flight and altitude; point at it for everything we know, click to keep the card open. Tags can also be Full or Off.
+- **Helicopters you can spot,** drawn from above with a turning rotor, and **trails** behind every plane.
+- **Emergency alerts:** a plane squawking 7500, 7600 or 7700 turns red, a banner says what the code means, and the app beeps once.
+- **Change your own frequencies** with the ✎ button. Also in **Android 1.0.11**.
+- Thanks to Axpelle for suggesting these.
+
 ### New in 1.0.11
 - **📻 Airspy receivers stay on:** on Windows, an Airspy R2 or Mini that was already running no longer makes the radio restart.
 - **Optimize no longer closes the app:** it re-tunes the receivers that are already running. Also in **Android 1.0.10**.
@@ -137,11 +145,11 @@ Earlier versions: see the [release notes](https://github.com/jeypnet/KG5ZZB-Radi
 
 | System | Version | Download |
 |---|---|---|
-| 🪟 **Windows 10 / 11** (64-bit) | **1.0.11** · free | **[RAQIA-SDR-Airband-Scanner-1.0.11-windows-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.11/RAQIA-SDR-Airband-Scanner-1.0.11-windows-x64.zip)** |
-| 🍎 **macOS** 12+, Apple silicon (M1–M4) | **1.0.11** · free | **[RAQIA-SDR-Airband-Scanner-1.0.11-macos-arm64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.11/RAQIA-SDR-Airband-Scanner-1.0.11-macos-arm64.zip)** |
-| 🍎 **macOS** 12+, Intel | **1.0.11** · free | **[RAQIA-SDR-Airband-Scanner-1.0.11-macos-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.11/RAQIA-SDR-Airband-Scanner-1.0.11-macos-x64.zip)** |
-| 🐧 **Linux** 64-bit, with a desktop | **1.0.11** · free | **[RAQIA-SDR-Airband-Scanner-1.0.11-linux-x64.tar.gz](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.11/RAQIA-SDR-Airband-Scanner-1.0.11-linux-x64.tar.gz)** |
-| 📱📺 **Android** 8.0+: phone, tablet or Android TV, with USB | **1.0.10** · free | **[RAQIA-Airband-Android-1.0.10.apk](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-android-v1.0.10/RAQIA-Airband-Android-1.0.10.apk)** |
+| 🪟 **Windows 10 / 11** (64-bit) | **1.0.12** · free | **[RAQIA-SDR-Airband-Scanner-1.0.12-windows-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.12/RAQIA-SDR-Airband-Scanner-1.0.12-windows-x64.zip)** |
+| 🍎 **macOS** 12+, Apple silicon (M1–M4) | **1.0.12** · free | **[RAQIA-SDR-Airband-Scanner-1.0.12-macos-arm64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.12/RAQIA-SDR-Airband-Scanner-1.0.12-macos-arm64.zip)** |
+| 🍎 **macOS** 12+, Intel | **1.0.12** · free | **[RAQIA-SDR-Airband-Scanner-1.0.12-macos-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.12/RAQIA-SDR-Airband-Scanner-1.0.12-macos-x64.zip)** |
+| 🐧 **Linux** 64-bit, with a desktop | **1.0.12** · free | **[RAQIA-SDR-Airband-Scanner-1.0.12-linux-x64.tar.gz](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.12/RAQIA-SDR-Airband-Scanner-1.0.12-linux-x64.tar.gz)** |
+| 📱📺 **Android** 8.0+: phone, tablet or Android TV, with USB | **1.0.11** · free | **[RAQIA-Airband-Android-1.0.11.apk](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-android-v1.0.11/RAQIA-Airband-Android-1.0.11.apk)** |
 
 - **Windows:** unzip the whole folder and run `RAQIA-SDR-Airband-Scanner.exe`. A brand-new dongle: press **🔧 Set up dongle** once. If Windows says "Windows protected your PC", click **More info → Run anyway**.
 - **Mac:** move the app to Applications and open it. The app is signed and notarized by Apple; macOS asks once to confirm it was downloaded from the internet: click **Open**.
@@ -152,7 +160,7 @@ Earlier versions: see the [release notes](https://github.com/jeypnet/KG5ZZB-Radi
 #### 📱 Installing on Android (about one minute, only the first time)
 Apps downloaded from a website instead of the Google Play Store need a few extra taps. This is Android's normal safety step for every such app.
 
-1. On the phone or tablet, tap **[RAQIA-Airband-Android-1.0.10.apk](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-android-v1.0.10/RAQIA-Airband-Android-1.0.10.apk)**. If the browser warns that the file might be harmful, tap **Download anyway**.
+1. On the phone or tablet, tap **[RAQIA-Airband-Android-1.0.11.apk](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-android-v1.0.11/RAQIA-Airband-Android-1.0.11.apk)**. If the browser warns that the file might be harmful, tap **Download anyway**.
 2. When the download finishes, tap it (in the notification, or open **Files → Downloads** and tap the file).
 3. Android says your browser isn't allowed to install apps. Tap **Settings**, switch on **Allow from this source**, then tap the back arrow and tap **Install**.
 4. Google Play Protect may ask to scan the app. Tap **Scan app** and wait a few seconds (or tap **More details → Install anyway**). Then tap **Open**.
