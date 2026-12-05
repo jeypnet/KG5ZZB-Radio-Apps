@@ -50,7 +50,7 @@ jobs:
 
       - name: App (simulator)
         run: |
-          dotnet build src/KG5ZZB.AirbandReceiver.iOS -c Debug -r iossimulator-arm64 2>&1 | tee app-build.log | tail -30
+          dotnet build src/KG5ZZB.AirbandReceiver.iOS -c Debug -r iossimulator-arm64 -p:ValidateXcodeVersion=false 2>&1 | tee app-build.log | tail -30
           test "${PIPESTATUS[0]}" = 0
 
       - name: Start on iPhone and iPad simulators
