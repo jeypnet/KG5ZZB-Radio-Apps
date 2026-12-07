@@ -117,6 +117,19 @@ jobs:
             python3 tap.py "~Use my location"
             sleep 8
             ./check.sh 7-my-location
+            # Test builds (-p:E2ETest=true) also run with the simulated dongle: map with planes, then Monitor.
+            ACT=$(adb shell cmd package resolve-activity --brief com.kg5zzb.airband | tail -1 | tr -d '')
+            adb shell am start -n "$ACT" --es test_place Houston --ez test_dongle true
+            sleep 40
+            adb shell am start -n "$ACT" --es test_tab map
+            sleep 40
+            ./check.sh 8-map-planes
+            adb shell am start -n "$ACT" --es test_tab listen
+            sleep 20
+            python3 tap.py "~Monitor" || true
+            sleep 10
+            ./check.sh 9-monitor
+            adb shell cat /sdcard/Android/data/com.kg5zzb.airband/files/log.txt > logcat-app-$API.txt || true
             adb logcat -d > logcat-$API.txt
             ! grep -q "FATAL EXCEPTION" logcat-$API.txt
       - uses: actions/upload-artifact@v7
