@@ -132,6 +132,10 @@ jobs:
             python3 tap.py "~Monitor" || true
             sleep 10
             ./check.sh 9-monitor
+            adb shell am start -n $(adb shell cmd package resolve-activity --brief com.kg5zzb.airband | tail -1 | tr -d '[:cntrl:]') --es light_mode lightest --es test_tab listen
+            sleep 40
+            python3 tap.py "Cancel" || true
+            ./check.sh 10-light-mode
             adb shell cat /sdcard/Android/data/com.kg5zzb.airband/files/log.txt > logcat-app-$API.txt || true
             adb logcat -d > logcat-$API.txt
             ! grep -q "FATAL EXCEPTION" logcat-$API.txt
