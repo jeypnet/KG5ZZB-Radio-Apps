@@ -13,6 +13,7 @@ under its own license. Where a license requires source code to be available, it 
 | **libwinpthread** (mingw-w64), `libwinpthread-1.dll` | Threads for rtl-sdr (Airband Receiver 0.7.x) | MIT / ZPL | https://www.mingw-w64.org |
 | **libairspy**, `airspy.dll` (Airband Receiver, `airspy` folder) | Airspy R2 / Mini receivers. Official build, unmodified. | BSD 3-Clause | https://github.com/airspy/airspyone_host |
 | **pthreads-win32**, `pthreadVC2.dll` (Airband Receiver, `airspy` folder) | Threads for libairspy | GNU LGPL v2.1 | https://sourceware.org/pthreads-win32/ |
+| **Microsoft Visual C++ 2010 runtime**, `msvcr100.dll` (Airband Receiver, `airspy` folder) | C runtime needed by pthreadVC2.dll. Redistributed unmodified. | Microsoft Visual C++ 2010 redistributable terms | https://learn.microsoft.com/cpp/windows/redistributing-visual-cpp-files |
 | **libwdi** | One-click USB driver setup (Windows) | GNU LGPL v3.0 | https://github.com/pbatard/libwdi |
 | **RNNoise** (Xiph.Org) | Airband AI noise filter | BSD 3-Clause | https://github.com/xiph/rnnoise |
 | **DeepFilterNet3** (H. Schröter et al.), streaming ONNX export by grazder | Shortwave "Voice only" filter | MIT / Apache-2.0 | https://github.com/Rikorose/DeepFilterNet, https://github.com/grazder/DeepFilterNet |
