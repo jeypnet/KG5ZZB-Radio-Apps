@@ -181,7 +181,7 @@ Earlier versions: see the [release notes](https://github.com/jeypnet/KG5ZZB-Radi
 | 🍎 **macOS** 12+, Apple silicon (M1–M4) | **1.0.20** · free | **[RAQIA-SDR-Airband-Scanner-1.0.20-macos-arm64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.20/RAQIA-SDR-Airband-Scanner-1.0.20-macos-arm64.zip)** |
 | 🍎 **macOS** 12+, Intel | **1.0.20** · free | **[RAQIA-SDR-Airband-Scanner-1.0.20-macos-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.20/RAQIA-SDR-Airband-Scanner-1.0.20-macos-x64.zip)** |
 | 🐧 **Linux** 64-bit, with a desktop | **1.0.20** · free | **[RAQIA-SDR-Airband-Scanner-1.0.20-linux-x64.tar.gz](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.20/RAQIA-SDR-Airband-Scanner-1.0.20-linux-x64.tar.gz)** |
-| 📱📺 **Android** 8.0+: phone, tablet or Android TV, with USB | **1.0.11** · free | **[RAQIA-Airband-Android-1.0.11.apk](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-android-v1.0.11/RAQIA-Airband-Android-1.0.11.apk)** |
+| 📱📺 **Android** 8.0+: phone, tablet or Android TV, with USB | **1.0.16** · free | **[RAQIA-Airband-Android-1.0.16.apk](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-android-v1.0.16/RAQIA-Airband-Android-1.0.16.apk)** |
 
 - **Windows:** unzip the whole folder and run `RAQIA-SDR-Airband-Scanner.exe`. A brand-new dongle: press **🔧 Set up dongle** once. If Windows says "Windows protected your PC", click **More info → Run anyway**.
 - **Mac:** move the app to Applications and open it. The app is signed and notarized by Apple; macOS asks once to confirm it was downloaded from the internet: click **Open**.
@@ -192,7 +192,7 @@ Earlier versions: see the [release notes](https://github.com/jeypnet/KG5ZZB-Radi
 #### 📱 Installing on Android (about one minute, only the first time)
 Apps downloaded from a website instead of the Google Play Store need a few extra taps. This is Android's normal safety step for every such app.
 
-1. On the phone or tablet, tap **[RAQIA-Airband-Android-1.0.11.apk](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-android-v1.0.11/RAQIA-Airband-Android-1.0.11.apk)**. If the browser warns that the file might be harmful, tap **Download anyway**.
+1. On the phone or tablet, tap **[RAQIA-Airband-Android-1.0.16.apk](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-android-v1.0.16/RAQIA-Airband-Android-1.0.16.apk)**. If the browser warns that the file might be harmful, tap **Download anyway**.
 2. When the download finishes, tap it (in the notification, or open **Files → Downloads** and tap the file).
 3. Android says your browser isn't allowed to install apps. Tap **Settings**, switch on **Allow from this source**, then tap the back arrow and tap **Install**.
 4. Google Play Protect may ask to scan the app. Tap **Scan app** and wait a few seconds (or tap **More details → Install anyway**). Then tap **Open**.
