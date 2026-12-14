@@ -1,0 +1,94 @@
+name: Build Airband Receiver (Windows)
+
+# Started by hand only. Runs the test suite, builds the Windows download edition, starts it once
+# on a real Windows machine (no receiver attached) and packages it with the receiver libraries
+# of the previous release.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Source branch or tag"
+        default: main
+      libs_from:
+        description: "Release tag whose Windows package provides the receiver libraries"
+        default: airband-v1.0.20
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: 1
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+
+jobs:
+  windows:
+    name: Windows app
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: jeypnet/KG5ZZB-SDR-Airband-Receiver-source
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.AIRBAND_SOURCE_KEY }}
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Tests
+        run: dotnet test tests/KG5ZZB.AirbandReceiver.Tests -c Release
+      - name: Receiver libraries from the previous release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "${{ inputs.libs_from }}" --repo "${{ github.repository }}" --pattern "*windows-x64.zip" --dir prev
+          Expand-Archive (Get-ChildItem prev\*.zip)[0].FullName -DestinationPath prev\x
+          $src = (Get-ChildItem prev\x -Directory)[0].FullName
+          New-Item -ItemType Directory nat | Out-Null
+          Copy-Item "$src\libusb-1.0.dll" nat\
+          Copy-Item "$src\airspy" nat\airspy -Recurse
+          Copy-Item "$src\hydrasdr" nat\hydrasdr -Recurse
+          Copy-Item "$src\LICENSE.txt","$src\README.txt","$src\THIRD-PARTY-NOTICES.md" nat\
+      - name: Publish
+        shell: pwsh
+        run: >
+          dotnet publish src/KG5ZZB.AirbandReceiver -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true -p:IncludeAllContentForSelfExtract=true -p:EnableCompressionInSingleFile=true
+          -p:DebugType=none -p:Edition=Trial
+          -p:RtlSdrNativeDir=$PWD\nat -p:AirspyDir=$PWD\nat\airspy -p:HydraSdrDir=$PWD\nat\hydrasdr -o pub
+      - name: Smoke test (start screen, libraries found, screenshot)
+        shell: pwsh
+        run: |
+          $app = Start-Process pub\RAQIA-SDR-Airband-Scanner.exe -PassThru
+          Start-Sleep 25
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $bmp.Save("$PWD\windows-start.png")
+          Stop-Process -Id $app.Id -Force
+          $log = Get-Content "$env:APPDATA\KG5ZZB-SDR-Airband-Receiver\log.txt" -Raw
+          Write-Output $log
+          if ($log -notmatch "Waiting for your SDR dongle") { throw "start screen not reached" }
+          if ($log -match "library is missing") { throw "a library is missing" }
+      - name: Package
+        shell: pwsh
+        run: |
+          $ver = ([xml](Get-Content src\KG5ZZB.AirbandReceiver\KG5ZZB.AirbandReceiver.csproj)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+          $name = "RAQIA-SDR-Airband-Scanner-$ver-windows"
+          New-Item -ItemType Directory "pkg\$name" | Out-Null
+          Copy-Item pub\RAQIA-SDR-Airband-Scanner.exe, nat\libusb-1.0.dll, nat\LICENSE.txt, nat\THIRD-PARTY-NOTICES.md "pkg\$name\"
+          Copy-Item nat\airspy "pkg\$name\airspy" -Recurse
+          Copy-Item nat\hydrasdr "pkg\$name\hydrasdr" -Recurse
+          $readme = Get-Content nat\README.txt -Raw
+          $readme = $readme -replace 'RAQIA SDR Airband Scanner [\d.]+ - FREE \(Windows', "RAQIA SDR Airband Scanner $ver (Windows"
+          $readme = $readme -replace 'they send\. Free to use\. Every feature is unlocked for the first 30 days; after that it stays\r?\nfree as the basic version\.', "they send. Every feature is unlocked for the first 30 days; after that the basic version`r`nkeeps working."
+          Set-Content "pkg\$name\README.txt" $readme -NoNewline
+          Compress-Archive -Path "pkg\$name" -DestinationPath "RAQIA-SDR-Airband-Scanner-$ver-windows-x64.zip"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows-x64
+          retention-days: 1
+          path: |
+            RAQIA-SDR-Airband-Scanner-*-windows-x64.zip
+            windows-start.png
