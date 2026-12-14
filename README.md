@@ -13,7 +13,7 @@ all from your own antenna, offline, in one app.
 [![Linux](https://img.shields.io/badge/⬇_Linux-64--bit-333?style=for-the-badge&logo=linux&logoColor=white)](https://raqia.jeyp.net/download)
 <br><br>
 
-<a href="https://raqia.jeyp.net/updates?from=github"><img src="docs/images/email-updates-signup.png" alt="Get new versions by email: sign up free" width="100%"></a>
+<a href="https://raqia.jeyp.net/updates?from=github"><img src="docs/images/email-updates-signup.png" alt="Get new versions by email" width="100%"></a>
 
 [![Support](https://img.shields.io/badge/💬_Report_a_problem-555?style=for-the-badge)](https://raqia.jeyp.net/support) [![Connect on LinkedIn](https://img.shields.io/badge/Connect_on_LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/jeypnet/)
 <br>
@@ -178,7 +178,7 @@ One button makes pilots easier to understand. It was tuned by ear on real pilot 
 
 Earlier versions: see the [release notes](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases).
 
-[![Get new versions by email: sign up free](docs/images/email-updates-signup.png)](https://raqia.jeyp.net/updates?from=github)
+[![Get new versions by email](docs/images/email-updates-signup.png)](https://raqia.jeyp.net/updates?from=github)
 
 ### ⬇ Downloads for every system
 
@@ -195,7 +195,7 @@ Earlier versions: see the [release notes](https://github.com/jeypnet/KG5ZZB-Radi
 - **Mac:** move the app to Applications and open it. The app is signed and notarized by Apple; macOS asks once to confirm it was downloaded from the internet: click **Open**.
 - **Linux:** copy the included udev rule once so your user can open the dongle; steps in `README-LINUX.txt` inside the archive.
 - **Android:** one app for phones, tablets (sideways layout) and Android TV / Google TV. Needs an RTL-SDR with an R820T, R820T2, R828D or R860 tuner and a USB OTG adapter; SDRplay, Airspy and HackRF work on the desktop versions only. Every feature for the first 30 days; after that Listen and the plane map stay free. No internet permission: the app collects nothing. Install steps below.
-- **Free download.** The scanner and the plane map are free, for good. For the first 30 days every extra is switched on too; after that, CLEAR VOICE, HOLD, MONITOR, DELAY and plane messages are an optional upgrade inside the app.
+- **The scanner and the plane map keep working for good.** For the first 30 days every extra is switched on too; after that, CLEAR VOICE, HOLD, MONITOR, DELAY and plane messages are an optional upgrade inside the app.
 
 #### 📱 Installing on Android (about one minute, only the first time)
 Apps downloaded from a website instead of the Google Play Store need a few extra taps. This is Android's normal safety step for every such app.
@@ -212,7 +212,7 @@ Updating later: tap the new `.apk` and **Install**; steps 3 and 4 are usually no
 
 All versions: [Releases](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases).
 
-[![Get new versions by email: sign up free](docs/images/email-updates-signup.png)](https://raqia.jeyp.net/updates?from=github)
+[![Get new versions by email](docs/images/email-updates-signup.png)](https://raqia.jeyp.net/updates?from=github)
 
 ### 📻 Compatible receivers
 
@@ -266,7 +266,7 @@ Shortwave is full of hiss, whistles, buzz and clicks, and a desktop PC next to t
 ## 📬 Stay in the loop
 New versions, fixes and new RAQIA radio apps go out by email first. Social media may not show you every post; email always arrives.
 
-[![Get new versions by email: sign up free](docs/images/email-updates-signup.png)](https://raqia.jeyp.net/updates?from=github)
+[![Get new versions by email](docs/images/email-updates-signup.png)](https://raqia.jeyp.net/updates?from=github)
 
 ## 💬 Help
 Found a problem or have a question? Use the **[support form](https://raqia.jeyp.net/support)**: you can attach a recording or screenshot, and it stays private. New versions by email: **[sign up here](https://raqia.jeyp.net/updates?from=github)**.
