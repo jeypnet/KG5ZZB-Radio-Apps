@@ -59,13 +59,43 @@ jobs:
           cp packaging/linux/README-LINUX.txt packaging/linux/60-kg5zzb-rtlsdr.rules packaging/icon-256.png LICENSE THIRD-PARTY-NOTICES.txt pkg/RAQIA-SDR-Airband-Scanner-linux-x64/
           chmod +x pkg/RAQIA-SDR-Airband-Scanner-linux-x64/RAQIA-SDR-Airband-Scanner
           tar -C pkg -czf RAQIA-SDR-Airband-Scanner-linux-x64.tar.gz RAQIA-SDR-Airband-Scanner-linux-x64
+      - name: Debian package
+        run: |
+          if [ ! -f packaging/linux/make-deb.sh ]; then echo "No .deb recipe in this source version"; exit 0; fi
+          VERSION=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/KG5ZZB.AirbandReceiver.Desktop/KG5ZZB.AirbandReceiver.Desktop.csproj)
+          DEB=raqia-sdr-airband-scanner_${VERSION}_amd64.deb
+          bash packaging/linux/make-deb.sh out/linux "$DEB"
+          sudo apt-get install -y -qq desktop-file-utils
+          desktop-file-validate packaging/linux/deb/raqia-sdr-airband-scanner.desktop
+          sudo apt-get install -y "./$DEB"
+          test -x /usr/bin/raqia-sdr-airband-scanner
+          test -f /usr/share/applications/raqia-sdr-airband-scanner.desktop
+          test -f /usr/share/icons/hicolor/256x256/apps/raqia-sdr-airband-scanner.png
+          test -f /usr/lib/udev/rules.d/60-kg5zzb-rtlsdr.rules
+          rm -rf "$HOME/.config/KG5ZZB-SDR-Airband-Receiver"
+          export DISPLAY=:99
+          raqia-sdr-airband-scanner &
+          APP=$!
+          sleep 20
+          import -window root linux-deb-start.png
+          kill $APP || true
+          LOG=$(find "$HOME" -path "*KG5ZZB-SDR-Airband-Receiver/log.txt" 2>/dev/null | head -1)
+          grep -q "Waiting for your SDR dongle" "$LOG"
+          ! grep -q "library is missing" "$LOG"
+          sudo apt-get remove -y raqia-sdr-airband-scanner
+          test ! -e /opt/raqia-sdr-airband-scanner/RAQIA-SDR-Airband-Scanner
+          test ! -e /usr/share/applications/raqia-sdr-airband-scanner.desktop
+          sudo apt-get install -y "./$DEB"
+          dpkg-deb --info "$DEB"
       - uses: actions/upload-artifact@v7
         with:
           name: linux-x64
           retention-days: 1
           path: |
             RAQIA-SDR-Airband-Scanner-linux-x64.tar.gz
+            raqia-sdr-airband-scanner_*_amd64.deb
             linux-start.png
+            linux-deb-start.png
 
   macos:
     name: macOS app
