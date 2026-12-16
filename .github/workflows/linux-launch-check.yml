@@ -2,7 +2,7 @@ name: Linux launch check
 
 # Started by hand only. Downloads the Linux release and tests it like a new user on several
 # Linux distributions: first start, city, test sound, start screen, restart,
-# and the free basic version. Saves screenshots and the app log. Fails on any problem.
+# and the basic version. Saves screenshots and the app log. Fails on any problem.
 on:
   workflow_dispatch:
     inputs:
@@ -23,8 +23,8 @@ jobs:
         include:
           - { name: ubuntu-22.04, runner: ubuntu-22.04, image: "" }
           - { name: ubuntu-24.04, runner: ubuntu-24.04, image: "" }
-          - { name: debian-12, runner: ubuntu-latest, image: "debian:12" }
-          - { name: fedora-41, runner: ubuntu-latest, image: "fedora:41" }
+          - { name: debian-12, runner: ubuntu-latest, image: "public.ecr.aws/docker/library/debian:12" }
+          - { name: fedora-41, runner: ubuntu-latest, image: "registry.fedoraproject.org/fedora:41" }
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v5
