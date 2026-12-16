@@ -1,6 +1,6 @@
 name: Build Airband Receiver (macOS, Linux)
 
-# Started by hand only. Builds the free download edition for macOS and Linux, signs and
+# Started by hand only. Builds the download edition for macOS and Linux, signs and
 # notarizes the macOS app, starts each app on a real macOS / Linux machine (no receiver attached)
 # and saves a screenshot.
 on:

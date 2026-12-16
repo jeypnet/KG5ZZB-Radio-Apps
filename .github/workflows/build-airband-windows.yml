@@ -11,7 +11,7 @@ on:
         default: main
       libs_from:
         description: "Release tag whose Windows package provides the receiver libraries"
-        default: airband-v1.0.20
+        default: airband-v1.0.21
 
 permissions:
   contents: read
@@ -48,7 +48,8 @@ jobs:
           Copy-Item "$src\libusb-1.0.dll" nat\
           Copy-Item "$src\airspy" nat\airspy -Recurse
           Copy-Item "$src\hydrasdr" nat\hydrasdr -Recurse
-          Copy-Item "$src\LICENSE.txt","$src\README.txt","$src\THIRD-PARTY-NOTICES.md" nat\
+          Copy-Item "$src\README.txt","$src\THIRD-PARTY-NOTICES.md" nat\
+          Copy-Item LICENSE nat\LICENSE.txt
       - name: Publish
         shell: pwsh
         run: >
@@ -83,6 +84,9 @@ jobs:
           $readme = Get-Content nat\README.txt -Raw
           $readme = $readme -replace 'RAQIA SDR Airband Scanner [\d.]+ - FREE \(Windows', "RAQIA SDR Airband Scanner $ver (Windows"
           $readme = $readme -replace 'they send\. Free to use\. Every feature is unlocked for the first 30 days; after that it stays\r?\nfree as the basic version\.', "they send. Every feature is unlocked for the first 30 days; after that the basic version`r`nkeeps working."
+          $readme = $readme -replace 'becomes the free basic version', 'becomes the basic version'
+          $readme = $readme -replace 'RAQIA SDR Airband Scanner [\d.]+ \(Windows', "RAQIA SDR Airband Scanner $ver (Windows"
+          $readme = $readme -replace 'RTL-SDR Blog V3/V4 and similar', 'RTL-SDR Blog V3, V4, V4 Lite and similar'
           Set-Content "pkg\$name\README.txt" $readme -NoNewline
           Compress-Archive -Path "pkg\$name" -DestinationPath "RAQIA-SDR-Airband-Scanner-$ver-windows-x64.zip"
       - uses: actions/upload-artifact@v7
