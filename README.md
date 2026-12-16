@@ -17,9 +17,9 @@ all from your own antenna, offline, in one app.
 
 [![Support](https://img.shields.io/badge/💬_Report_a_problem-555?style=for-the-badge)](https://raqia.jeyp.net/support) [![Connect on LinkedIn](https://img.shields.io/badge/Connect_on_LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/jeypnet/)
 <br>
-Windows · macOS · Linux · Android phones, tablets & TV · English · Español · 中文 · 日本語 · no install · [release notes](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/tag/airband-v1.0.21)
+Windows · macOS · Linux · Android phones, tablets & TV · English · Español · 中文 · 日本語 · no install · [release notes](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/tag/airband-v1.0.22)
 
-✅ **Works with RTL-SDR Blog V2, V3 and V4, Nooelec NESDR** and every RTL-SDR with an R820T, R820T2, R828D or R860 tuner · [all receivers](#-compatible-receivers)
+✅ **Works with RTL-SDR Blog V2, V3, V4 and V4 Lite, Nooelec NESDR** and every RTL-SDR with an R820T, R820T2, R828D or R860 tuner · [all receivers](#-compatible-receivers)
 
 [![Shortwave Receiver: coming soon](https://img.shields.io/badge/Shortwave_Receiver-coming_soon-555?style=for-the-badge)](#-raqia-shortwave-receiver-coming-soon)
 
@@ -90,6 +90,12 @@ One button makes pilots easier to understand. It was tuned by ear on real pilot 
 |:---:|:---:|
 | [![Scanner and map side by side](docs/images/map-voice.png)](docs/images/map-voice.png) | [![Map and messages side by side](docs/images/map-messages.png)](docs/images/map-messages.png) |
 | The scanner on the left, the planes on the right. | The planes and their messages, both live. |
+
+### New in 1.0.22
+- **RTL-SDR Blog V4 Lite (V4L) support:** the app recognises this dongle and tunes it correctly. After updating, press **Optimize** once.
+- **SDRplay RSPduo: more plane messages near strong FM stations**, with the built-in FM broadcast filter switched on.
+- **The right airline on more messages** from Delta (NW) and UPS (UP).
+- **SDRplay: a shorter, clearer log** when the receiver reports overload.
 
 ### New in 1.0.21
 - **Airspy and HydraSDR: planes on the map**, after a timing fix in the sample-rate conversion. Thanks to Joe I7IYE.
@@ -184,17 +190,17 @@ Earlier versions: see the [release notes](https://github.com/jeypnet/KG5ZZB-Radi
 
 | System | Version | Download |
 |---|---|---|
-| 🪟 **Windows 10 / 11** (64-bit) | **1.0.21** | **[RAQIA-SDR-Airband-Scanner-1.0.21-windows-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.21/RAQIA-SDR-Airband-Scanner-1.0.21-windows-x64.zip)** |
-| 🍎 **macOS** 12+, Apple silicon (M1–M4) | **1.0.21** | **[RAQIA-SDR-Airband-Scanner-1.0.21-macos-arm64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.21/RAQIA-SDR-Airband-Scanner-1.0.21-macos-arm64.zip)** |
-| 🍎 **macOS** 12+, Intel | **1.0.21** | **[RAQIA-SDR-Airband-Scanner-1.0.21-macos-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.21/RAQIA-SDR-Airband-Scanner-1.0.21-macos-x64.zip)** |
-| 🐧 **Linux** 64-bit, with a desktop | **1.0.21** | **[RAQIA-SDR-Airband-Scanner-1.0.21-linux-x64.tar.gz](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.21/RAQIA-SDR-Airband-Scanner-1.0.21-linux-x64.tar.gz)** |
-| 🐧 **Ubuntu, Debian, Linux Mint** (64-bit): installer | **1.0.21** | **[raqia-sdr-airband-scanner_1.0.21_amd64.deb](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.21/raqia-sdr-airband-scanner_1.0.21_amd64.deb)** |
+| 🪟 **Windows 10 / 11** (64-bit) | **1.0.22** | **[RAQIA-SDR-Airband-Scanner-1.0.22-windows-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.22/RAQIA-SDR-Airband-Scanner-1.0.22-windows-x64.zip)** |
+| 🍎 **macOS** 12+, Apple silicon (M1–M4) | **1.0.22** | **[RAQIA-SDR-Airband-Scanner-1.0.22-macos-arm64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.22/RAQIA-SDR-Airband-Scanner-1.0.22-macos-arm64.zip)** |
+| 🍎 **macOS** 12+, Intel | **1.0.22** | **[RAQIA-SDR-Airband-Scanner-1.0.22-macos-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.22/RAQIA-SDR-Airband-Scanner-1.0.22-macos-x64.zip)** |
+| 🐧 **Linux** 64-bit, with a desktop | **1.0.22** | **[RAQIA-SDR-Airband-Scanner-1.0.22-linux-x64.tar.gz](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.22/RAQIA-SDR-Airband-Scanner-1.0.22-linux-x64.tar.gz)** |
+| 🐧 **Ubuntu, Debian, Linux Mint** (64-bit): installer | **1.0.22** | **[raqia-sdr-airband-scanner_1.0.22_amd64.deb](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.22/raqia-sdr-airband-scanner_1.0.22_amd64.deb)** |
 | 📱📺 **Android** 8.0+: phone, tablet or Android TV, with USB | **1.0.17** | **[RAQIA-Airband-Android-1.0.17.apk](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-android-v1.0.17/RAQIA-Airband-Android-1.0.17.apk)** |
 
 - **Windows:** unzip the whole folder and run `RAQIA-SDR-Airband-Scanner.exe`. A brand-new dongle: press **🔧 Set up dongle** once. If Windows says "Windows protected your PC", click **More info → Run anyway**.
 - **Mac:** move the app to Applications and open it. The app is signed and notarized by Apple; macOS asks once to confirm it was downloaded from the internet: click **Open**.
 - **Linux:** copy the included udev rule once so your user can open the dongle; steps in `README-LINUX.txt` inside the archive.
-- **Android:** one app for phones, tablets (sideways layout) and Android TV / Google TV. Needs an RTL-SDR with an R820T, R820T2, R828D or R860 tuner and a USB OTG adapter; SDRplay, Airspy and HackRF work on the desktop versions only. Every feature for the first 30 days; after that Listen and the plane map stay free. No internet permission: the app collects nothing. Install steps below.
+- **Android:** one app for phones, tablets (sideways layout) and Android TV / Google TV. Needs an RTL-SDR with an R820T, R820T2, R828D or R860 tuner and a USB OTG adapter; SDRplay, Airspy and HackRF work on the desktop versions only. Every feature for the first 30 days; after that Listen and the plane map keep working. No internet permission: the app collects nothing. Install steps below.
 - **The scanner and the plane map keep working for good.** For the first 30 days every extra is switched on too; after that, CLEAR VOICE, HOLD, MONITOR, DELAY and plane messages are an optional upgrade inside the app.
 
 #### 📱 Installing on Android (about one minute, only the first time)
@@ -218,7 +224,7 @@ All versions: [Releases](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases).
 
 | Receiver | Models | Notes |
 |---|---|---|
-| **RTL-SDR dongles** with an R820T, R820T2, R828D or R860 tuner | Nooelec NESDR SMArt v4 / v5, NESDR Mini 2+, NESDR Nano 2+ / 3 · RTL-SDR Blog V2, V3 and V4 · other RTL2832U sticks with these tuners | Our own driver from 0.8.0. One-click USB setup on Windows. |
+| **RTL-SDR dongles** with an R820T, R820T2, R828D or R860 tuner | Nooelec NESDR SMArt v4 / v5, NESDR Mini 2+, NESDR Nano 2+ / 3 · RTL-SDR Blog V2, V3, V4 and V4 Lite · other RTL2832U sticks with these tuners | Our own driver from 0.8.0. One-click USB setup on Windows. |
 | **SDRplay** | RSP1, RSP1A, RSP1B, RSP2, RSP2pro, RSPduo (both tuners at once), RSPdx, RSPdx-R2 | **BETA**, from 0.7.0. Install the free SDRplay API from [sdrplay.com](https://www.sdrplay.com/api/) first (SDRuno users already have it). |
 | **Airspy** | Airspy R2, Airspy Mini | **BETA**, from 0.7.0. |
 | **HackRF** | HackRF One | **BETA**, from 1.0.9. Our own driver; one-click USB setup on Windows. |
