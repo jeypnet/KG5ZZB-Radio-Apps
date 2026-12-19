@@ -280,8 +280,8 @@ Found a problem or have a question? Use the **[support form](https://raqia.jeyp.
 Into ham radio, RF, SDR or aviation? **[Let's connect on LinkedIn](https://www.linkedin.com/in/jeypnet/)**. I share new radio apps, RF projects and what I learn along the way.
 
 ## ♥ Support
-The apps are free to use. If you enjoy them, you can support them on **[Ko-fi](https://ko-fi.com/kg5zzb)**.
+If you enjoy the apps, you can support them on **[Ko-fi](https://ko-fi.com/kg5zzb)**.
 
 ## 📄 License
-The apps are free to download and use. The source code is not public. See [LICENSE.txt](LICENSE.txt) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for the open-source components they include.
+The source code is not public. See [LICENSE.txt](LICENSE.txt) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for the open-source components they include.
 
