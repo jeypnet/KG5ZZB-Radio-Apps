@@ -1,0 +1,51 @@
+name: Android emulator test
+
+# Started by hand only. Installs a test build of the Android app (with its pretend dongle) on the
+# Android emulator and walks every screen with the given test script, saving screenshots and logs.
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: "URL of the test APK"
+        required: true
+      script_url:
+        description: "URL of the test script"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    name: Android emulator test
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Download the test APK and script
+        env:
+          APK_URL: ${{ inputs.apk_url }}
+          SCRIPT_URL: ${{ inputs.script_url }}
+        run: |
+          mkdir -p out/e2e
+          curl -sSfL -o out/e2e/app-Signed.apk "$APK_URL"
+          curl -sSfL -o e2e.sh "$SCRIPT_URL"
+          ls -l out/e2e e2e.sh
+      - name: Enable KVM (fast emulator)
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Emulator test
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: bash e2e.sh
+      - name: Upload screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: android-e2e
+          path: e2e/
