@@ -8,14 +8,14 @@ all from your own antenna, offline, in one app.
 
 <br>
 
-[![Download the latest RAQIA SDR Airband Scanner for Windows](https://img.shields.io/badge/⬇_Download-Latest_version_·_Windows-0369A1?style=for-the-badge)](https://raqia.jeyp.net/download?os=windows)
-[![macOS](https://img.shields.io/badge/⬇_macOS-Apple_silicon_·_Intel-333?style=for-the-badge&logo=apple)](https://raqia.jeyp.net/download)
-[![Linux](https://img.shields.io/badge/⬇_Linux-64--bit-333?style=for-the-badge&logo=linux&logoColor=white)](https://raqia.jeyp.net/download)
+[![Download the latest RAQIA SDR Airband Scanner for Windows](https://img.shields.io/badge/⬇_Download-Latest_version_·_Windows-0369A1?style=for-the-badge)](https://raqiasdr.com/download?os=windows)
+[![macOS](https://img.shields.io/badge/⬇_macOS-Apple_silicon_·_Intel-333?style=for-the-badge&logo=apple)](https://raqiasdr.com/download)
+[![Linux](https://img.shields.io/badge/⬇_Linux-64--bit-333?style=for-the-badge&logo=linux&logoColor=white)](https://raqiasdr.com/download)
 <br><br>
 
-<a href="https://raqia.jeyp.net/updates?from=github"><img src="docs/images/email-updates-signup.png" alt="Get new versions by email" width="100%"></a>
+<a href="https://raqiasdr.com/updates?from=github"><img src="docs/images/email-updates-signup.png" alt="Get new versions by email" width="100%"></a>
 
-[![Support](https://img.shields.io/badge/💬_Report_a_problem-555?style=for-the-badge)](https://raqia.jeyp.net/support) [![Connect on LinkedIn](https://img.shields.io/badge/Connect_on_LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/jeypnet/)
+[![Support](https://img.shields.io/badge/💬_Report_a_problem-555?style=for-the-badge)](https://raqiasdr.com/support) [![Connect on LinkedIn](https://img.shields.io/badge/Connect_on_LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/jeypnet/)
 <br>
 Windows · macOS · Linux · Android phones, tablets & TV · English · Español · 中文 · 日本語 · no install · [release notes](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/tag/airband-v1.0.22)
 
@@ -119,7 +119,7 @@ One button makes pilots easier to understand. It was tuned by ear on real pilot 
 ### New in 1.0.18: the RAQIA Community
 - **See planes from all over the world:** RAQIA users share the planes their receivers hear, and everyone sees them on the map around their location, with or without a receiver of their own (**Map ▾ → Planes from → RAQIA community**).
 - **Mix your plane sources:** **My dongle**, **My home receiver** and **RAQIA community**, in any combination.
-- **Share your planes:** get a free feeder key at [raqia.jeyp.net/community](https://raqia.jeyp.net/community) and paste it in **Map ▾ → Share my planes**.
+- **Share your planes:** get a free feeder key at [raqiasdr.com/community](https://raqiasdr.com/community) and paste it in **Map ▾ → Share my planes**.
 
 ### New in 1.0.17
 - **Messages buttons always in view:** **Hide link tests** and **Clear** stay visible at every window size, also with two receivers.
@@ -149,7 +149,7 @@ One button makes pilots easier to understand. It was tuned by ear on real pilot 
 - **Optimize no longer closes the app:** it re-tunes the receivers that are already running. Also in **Android 1.0.10**.
 
 ### New in 1.0.10
-- **🏷 A new name: RAQIA SDR Airband Scanner** (it was KG5ZZB SDR Airband Receiver). Same app; your settings and full-version key carry over. New website: [raqia.jeyp.net](https://raqia.jeyp.net).
+- **🏷 A new name: RAQIA SDR Airband Scanner** (it was KG5ZZB SDR Airband Receiver). Same app; your settings and full-version key carry over. New website: [raqiasdr.com](https://raqiasdr.com).
 
 ### New in 1.0.9
 - **🎧 A much cleaner CLEAR VOICE:** the hiss between words is almost gone, even on weak, distant planes, and voices stay natural.
@@ -184,7 +184,7 @@ One button makes pilots easier to understand. It was tuned by ear on real pilot 
 
 Earlier versions: see the [release notes](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases).
 
-[![Get new versions by email](docs/images/email-updates-signup.png)](https://raqia.jeyp.net/updates?from=github)
+[![Get new versions by email](docs/images/email-updates-signup.png)](https://raqiasdr.com/updates?from=github)
 
 ### ⬇ Downloads for every system
 
@@ -218,7 +218,7 @@ Updating later: tap the new `.apk` and **Install**; steps 3 and 4 are usually no
 
 All versions: [Releases](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases).
 
-[![Get new versions by email](docs/images/email-updates-signup.png)](https://raqia.jeyp.net/updates?from=github)
+[![Get new versions by email](docs/images/email-updates-signup.png)](https://raqiasdr.com/updates?from=github)
 
 ### 📻 Compatible receivers
 
@@ -272,10 +272,10 @@ Shortwave is full of hiss, whistles, buzz and clicks, and a desktop PC next to t
 ## 📬 Stay in the loop
 New versions, fixes and new RAQIA radio apps go out by email first. Social media may not show you every post; email always arrives.
 
-[![Get new versions by email](docs/images/email-updates-signup.png)](https://raqia.jeyp.net/updates?from=github)
+[![Get new versions by email](docs/images/email-updates-signup.png)](https://raqiasdr.com/updates?from=github)
 
 ## 💬 Help
-Found a problem or have a question? Use the **[support form](https://raqia.jeyp.net/support)**: you can attach a recording or screenshot, and it stays private. New versions by email: **[sign up here](https://raqia.jeyp.net/updates?from=github)**.
+Found a problem or have a question? Use the **[support form](https://raqiasdr.com/support)**: you can attach a recording or screenshot, and it stays private. New versions by email: **[sign up here](https://raqiasdr.com/updates?from=github)**.
 
 Into ham radio, RF, SDR or aviation? **[Let's connect on LinkedIn](https://www.linkedin.com/in/jeypnet/)**. I share new radio apps, RF projects and what I learn along the way.
 
