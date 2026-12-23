@@ -207,8 +207,8 @@ Earlier versions: see the [release notes](https://github.com/jeypnet/KG5ZZB-Radi
 | System | Version | Download |
 |---|---|---|
 | 🪟 **Windows 10 / 11** (64-bit) | **1.0.24** | **[RAQIA-SDR-Airband-Scanner-1.0.24-windows-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.24/RAQIA-SDR-Airband-Scanner-1.0.24-windows-x64.zip)** |
-| 🍎 **macOS** 12+, Apple silicon (M1–M4) | **1.0.23** | **[RAQIA-SDR-Airband-Scanner-1.0.23-macos-arm64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.23/RAQIA-SDR-Airband-Scanner-1.0.23-macos-arm64.zip)** |
-| 🍎 **macOS** 12+, Intel | **1.0.23** | **[RAQIA-SDR-Airband-Scanner-1.0.23-macos-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.23/RAQIA-SDR-Airband-Scanner-1.0.23-macos-x64.zip)** |
+| 🍎 **macOS** 12+, Apple silicon (M1–M4) | **1.0.24** | **[RAQIA-SDR-Airband-Scanner-1.0.24-macos-arm64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.24/RAQIA-SDR-Airband-Scanner-1.0.24-macos-arm64.zip)** |
+| 🍎 **macOS** 12+, Intel | **1.0.24** | **[RAQIA-SDR-Airband-Scanner-1.0.24-macos-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.24/RAQIA-SDR-Airband-Scanner-1.0.24-macos-x64.zip)** |
 | 🐧 **Linux** 64-bit, with a desktop | **1.0.24** | **[RAQIA-SDR-Airband-Scanner-1.0.24-linux-x64.tar.gz](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.24/RAQIA-SDR-Airband-Scanner-1.0.24-linux-x64.tar.gz)** |
 | 🐧 **Ubuntu, Debian, Linux Mint** (64-bit): installer | **1.0.24** | **[raqia-sdr-airband-scanner_1.0.24_amd64.deb](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.24/raqia-sdr-airband-scanner_1.0.24_amd64.deb)** |
 | 📱📺 **Android** 8.0+: phone, tablet or Android TV, with USB | **1.0.17** | **[RAQIA-Airband-Android-1.0.17.apk](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-android-v1.0.17/RAQIA-Airband-Android-1.0.17.apk)** |
