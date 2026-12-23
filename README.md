@@ -211,18 +211,18 @@ Earlier versions: see the [release notes](https://github.com/jeypnet/KG5ZZB-Radi
 | 🍎 **macOS** 12+, Intel | **1.0.24** | **[RAQIA-SDR-Airband-Scanner-1.0.24-macos-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.24/RAQIA-SDR-Airband-Scanner-1.0.24-macos-x64.zip)** |
 | 🐧 **Linux** 64-bit, with a desktop | **1.0.24** | **[RAQIA-SDR-Airband-Scanner-1.0.24-linux-x64.tar.gz](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.24/RAQIA-SDR-Airband-Scanner-1.0.24-linux-x64.tar.gz)** |
 | 🐧 **Ubuntu, Debian, Linux Mint** (64-bit): installer | **1.0.24** | **[raqia-sdr-airband-scanner_1.0.24_amd64.deb](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.24/raqia-sdr-airband-scanner_1.0.24_amd64.deb)** |
-| 📱📺 **Android** 8.0+: phone, tablet or Android TV, with USB | **1.0.17** | **[RAQIA-Airband-Android-1.0.17.apk](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-android-v1.0.17/RAQIA-Airband-Android-1.0.17.apk)** |
+| 📱📺 **Android** 8.0+: phone, tablet or Android TV, with USB | **1.0.19** | **[RAQIA-Airband-Android-1.0.19.apk](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-android-v1.0.19/RAQIA-Airband-Android-1.0.19.apk)** |
 
 - **Windows:** unzip the whole folder and run `RAQIA-SDR-Airband-Scanner.exe`. A brand-new dongle: press **🔧 Set up dongle** once. If Windows says "Windows protected your PC", click **More info → Run anyway**.
 - **Mac:** move the app to Applications and open it. The app is signed and notarized by Apple; macOS asks once to confirm it was downloaded from the internet: click **Open**.
 - **Linux:** copy the included udev rule once so your user can open the dongle; steps in `README-LINUX.txt` inside the archive.
-- **Android:** one app for phones, tablets (sideways layout) and Android TV / Google TV. Needs an RTL-SDR with an R820T, R820T2, R828D or R860 tuner and a USB OTG adapter; SDRplay, Airspy and HackRF work on the desktop versions only. Every feature for the first 30 days; after that Listen and the plane map keep working. No internet permission: the app collects nothing. Install steps below.
+- **Android:** one app for phones, tablets (sideways layout) and Android TV / Google TV. Needs an RTL-SDR with an R820T, R820T2, R828D or R860 tuner and a USB OTG adapter; SDRplay, Airspy and HackRF work on the desktop versions only. Every feature for the first 30 days; after that Listen and the plane map keep working. No account, ads or analytics: it goes online only for the street map and to check a full-version key. Install steps below.
 - **The scanner and the plane map keep working for good.** For the first 30 days every extra is switched on too; after that, CLEAR VOICE, HOLD, MONITOR, DELAY and plane messages are an optional upgrade inside the app.
 
 #### 📱 Installing on Android (about one minute, only the first time)
 Apps downloaded from a website instead of the Google Play Store need a few extra taps. This is Android's normal safety step for every such app.
 
-1. On the phone or tablet, tap **[RAQIA-Airband-Android-1.0.17.apk](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-android-v1.0.17/RAQIA-Airband-Android-1.0.17.apk)**. If the browser warns that the file might be harmful, tap **Download anyway**.
+1. On the phone or tablet, tap **[RAQIA-Airband-Android-1.0.19.apk](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-android-v1.0.19/RAQIA-Airband-Android-1.0.19.apk)**. If the browser warns that the file might be harmful, tap **Download anyway**.
 2. When the download finishes, tap it (in the notification, or open **Files → Downloads** and tap the file).
 3. Android says your browser isn't allowed to install apps. Tap **Settings**, switch on **Allow from this source**, then tap the back arrow and tap **Install**.
 4. Google Play Protect may ask to scan the app. Tap **Scan app** and wait a few seconds (or tap **More details → Install anyway**). Then tap **Open**.
