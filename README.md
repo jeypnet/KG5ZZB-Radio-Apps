@@ -17,7 +17,7 @@ all from your own antenna, offline, in one app.
 
 [![Support](https://img.shields.io/badge/💬_Report_a_problem-555?style=for-the-badge)](https://raqiasdr.com/support) [![Connect on LinkedIn](https://img.shields.io/badge/Connect_on_LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/jeypnet/)
 <br>
-Windows · macOS · Linux · Android phones, tablets & TV · English · Español · 中文 · 日本語 · no install · [release notes](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/tag/airband-v1.0.24)
+Windows · macOS · Linux · Android phones, tablets & TV · English · Español · 中文 · 日本語 · no install · [release notes](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/tag/airband-v1.0.25)
 
 ✅ **Works with RTL-SDR Blog V2, V3, V4 and V4 Lite, Nooelec NESDR** and every RTL-SDR with an R820T, R820T2, R828D or R860 tuner · [all receivers](#-compatible-receivers)
 
@@ -90,6 +90,18 @@ One button makes pilots easier to understand. It was tuned by ear on real pilot 
 |:---:|:---:|
 | [![Scanner and map side by side](docs/images/map-voice.png)](docs/images/map-voice.png) | [![Map and messages side by side](docs/images/map-messages.png)](docs/images/map-messages.png) |
 | The scanner on the left, the planes on the right. | The planes and their messages, both live. |
+
+### New in 1.0.25
+
+- **World.** A globe with the planes RAQIA users are sharing right now: turn it, zoom in and click a plane to see what it is. Choose what you see: planes, paths, names, airports and busy areas.
+- **Feeders keep the full version.** Share your planes with the RAQIA community and every feature stays on after your first 30 days, for as long as you share and for 48 hours after your last planes. It switches on by itself.
+- **Receivers come back by themselves** when a dongle stops answering or is unplugged and plugged in again.
+- **New dongle on Windows?** RAQIA shows which one still needs its driver, even while your other receivers are working.
+- **Less work for the processor** while you listen.
+- **My station:** zoom and move your coverage map.
+- **The map stays on the screen** when no planes are heard, and routes stay quick when you zoom in.
+- **Clearer plane types:** only real jets carry the JET tag; small propeller planes are marked GA.
+- **Tidier on small screens:** everything keeps its place when the window is narrow.
 
 ### New in 1.0.24
 - **Lines on the map, your way:** one setting in the Map menu, with Off, Short trails or Full routes. Off means a clean map.
@@ -206,11 +218,11 @@ Earlier versions: see the [release notes](https://github.com/jeypnet/KG5ZZB-Radi
 
 | System | Version | Download |
 |---|---|---|
-| 🪟 **Windows 10 / 11** (64-bit) | **1.0.24** | **[RAQIA-SDR-Airband-Scanner-1.0.24-windows-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.24/RAQIA-SDR-Airband-Scanner-1.0.24-windows-x64.zip)** |
-| 🍎 **macOS** 12+, Apple silicon (M1–M4) | **1.0.24** | **[RAQIA-SDR-Airband-Scanner-1.0.24-macos-arm64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.24/RAQIA-SDR-Airband-Scanner-1.0.24-macos-arm64.zip)** |
-| 🍎 **macOS** 12+, Intel | **1.0.24** | **[RAQIA-SDR-Airband-Scanner-1.0.24-macos-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.24/RAQIA-SDR-Airband-Scanner-1.0.24-macos-x64.zip)** |
-| 🐧 **Linux** 64-bit, with a desktop | **1.0.24** | **[RAQIA-SDR-Airband-Scanner-1.0.24-linux-x64.tar.gz](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.24/RAQIA-SDR-Airband-Scanner-1.0.24-linux-x64.tar.gz)** |
-| 🐧 **Ubuntu, Debian, Linux Mint** (64-bit): installer | **1.0.24** | **[raqia-sdr-airband-scanner_1.0.24_amd64.deb](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.24/raqia-sdr-airband-scanner_1.0.24_amd64.deb)** |
+| 🪟 **Windows 10 / 11** (64-bit) | **1.0.25** | **[RAQIA-SDR-Airband-Scanner-1.0.25-windows-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.25/RAQIA-SDR-Airband-Scanner-1.0.25-windows-x64.zip)** |
+| 🍎 **macOS** 12+, Apple silicon (M1–M4) | **1.0.25** | **[RAQIA-SDR-Airband-Scanner-1.0.25-macos-arm64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.25/RAQIA-SDR-Airband-Scanner-1.0.25-macos-arm64.zip)** |
+| 🍎 **macOS** 12+, Intel | **1.0.25** | **[RAQIA-SDR-Airband-Scanner-1.0.25-macos-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.25/RAQIA-SDR-Airband-Scanner-1.0.25-macos-x64.zip)** |
+| 🐧 **Linux** 64-bit, with a desktop | **1.0.25** | **[RAQIA-SDR-Airband-Scanner-1.0.25-linux-x64.tar.gz](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.25/RAQIA-SDR-Airband-Scanner-1.0.25-linux-x64.tar.gz)** |
+| 🐧 **Ubuntu, Debian, Linux Mint** (64-bit): installer | **1.0.25** | **[raqia-sdr-airband-scanner_1.0.25_amd64.deb](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.25/raqia-sdr-airband-scanner_1.0.25_amd64.deb)** |
 | 📱📺 **Android** 8.0+: phone, tablet or Android TV, with USB | **1.0.20** | **[RAQIA-Airband-Android-1.0.20.apk](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-android-v1.0.20/RAQIA-Airband-Android-1.0.20.apk)** |
 
 - **Windows:** unzip the whole folder and run `RAQIA-SDR-Airband-Scanner.exe`. A brand-new dongle: press **🔧 Set up dongle** once. If Windows says "Windows protected your PC", click **More info → Run anyway**.
