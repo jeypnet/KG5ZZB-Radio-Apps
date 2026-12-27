@@ -17,7 +17,7 @@ all from your own antenna, offline, in one app.
 
 [![Support](https://img.shields.io/badge/💬_Report_a_problem-555?style=for-the-badge)](https://raqiasdr.com/support) [![Connect on LinkedIn](https://img.shields.io/badge/Connect_on_LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/jeypnet/)
 <br>
-Windows · macOS · Linux · Android phones, tablets & TV · English · Français (Windows, macOS, Linux) · Español · 中文 · 日本語 · no install · [release notes](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/tag/airband-v1.0.27)
+Windows · macOS · Linux · Android phones, tablets & TV · English · Français (Windows, macOS, Linux) · Español · 中文 · 日本語 · no install · [release notes](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/tag/airband-v1.0.28)
 
 ✅ **Works with RTL-SDR Blog V2, V3, V4 and V4 Lite, Nooelec NESDR** and every RTL-SDR with an R820T, R820T2, R828D or R860 tuner · [all receivers](#-compatible-receivers)
 
@@ -90,6 +90,10 @@ One button makes pilots easier to understand. It was tuned by ear on real pilot 
 |:---:|:---:|
 | [![Scanner and map side by side](docs/images/map-voice.png)](docs/images/map-voice.png) | [![Map and messages side by side](docs/images/map-messages.png)](docs/images/map-messages.png) |
 | The scanner on the left, the planes on the right. | The planes and their messages, both live. |
+
+### New in 1.0.28
+
+- **Airport information (ATIS) is shorter and clearer.** The weather is said once, in plain words, and only the rest of the message follows, such as the runways in use and closed taxiways.
 
 ### New in 1.0.27
 
@@ -233,11 +237,11 @@ Earlier versions: see the [release notes](https://github.com/jeypnet/KG5ZZB-Radi
 
 | System | Version | Download |
 |---|---|---|
-| 🪟 **Windows 10 / 11** (64-bit) | **1.0.27** | **[RAQIA-SDR-Airband-Scanner-1.0.27-windows-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.27/RAQIA-SDR-Airband-Scanner-1.0.27-windows-x64.zip)** |
-| 🍎 **macOS** 12+, Apple silicon (M1–M4) | **1.0.27** | **[RAQIA-SDR-Airband-Scanner-1.0.27-macos-arm64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.27/RAQIA-SDR-Airband-Scanner-1.0.27-macos-arm64.zip)** |
-| 🍎 **macOS** 12+, Intel | **1.0.27** | **[RAQIA-SDR-Airband-Scanner-1.0.27-macos-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.27/RAQIA-SDR-Airband-Scanner-1.0.27-macos-x64.zip)** |
-| 🐧 **Linux** 64-bit, with a desktop | **1.0.27** | **[RAQIA-SDR-Airband-Scanner-1.0.27-linux-x64.tar.gz](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.27/RAQIA-SDR-Airband-Scanner-1.0.27-linux-x64.tar.gz)** |
-| 🐧 **Ubuntu, Debian, Linux Mint** (64-bit): installer | **1.0.27** | **[raqia-sdr-airband-scanner_1.0.27_amd64.deb](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.27/raqia-sdr-airband-scanner_1.0.27_amd64.deb)** |
+| 🪟 **Windows 10 / 11** (64-bit) | **1.0.28** | **[RAQIA-SDR-Airband-Scanner-1.0.28-windows-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.28/RAQIA-SDR-Airband-Scanner-1.0.28-windows-x64.zip)** |
+| 🍎 **macOS** 12+, Apple silicon (M1–M4) | **1.0.28** | **[RAQIA-SDR-Airband-Scanner-1.0.28-macos-arm64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.28/RAQIA-SDR-Airband-Scanner-1.0.28-macos-arm64.zip)** |
+| 🍎 **macOS** 12+, Intel | **1.0.28** | **[RAQIA-SDR-Airband-Scanner-1.0.28-macos-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.28/RAQIA-SDR-Airband-Scanner-1.0.28-macos-x64.zip)** |
+| 🐧 **Linux** 64-bit, with a desktop | **1.0.28** | **[RAQIA-SDR-Airband-Scanner-1.0.28-linux-x64.tar.gz](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.28/RAQIA-SDR-Airband-Scanner-1.0.28-linux-x64.tar.gz)** |
+| 🐧 **Ubuntu, Debian, Linux Mint** (64-bit): installer | **1.0.28** | **[raqia-sdr-airband-scanner_1.0.28_amd64.deb](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.28/raqia-sdr-airband-scanner_1.0.28_amd64.deb)** |
 | 📱📺 **Android** 8.0+: phone, tablet or Android TV, with USB | **1.0.20** | **[RAQIA-Airband-Android-1.0.20.apk](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-android-v1.0.20/RAQIA-Airband-Android-1.0.20.apk)** |
 
 - **Windows:** unzip the whole folder and run `RAQIA-SDR-Airband-Scanner.exe`. A brand-new dongle: press **🔧 Set up dongle** once. If Windows says "Windows protected your PC", click **More info → Run anyway**.
