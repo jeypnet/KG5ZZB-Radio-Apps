@@ -95,7 +95,7 @@ One button makes pilots easier to understand. It was tuned by ear on real pilot 
 
 - **Now in French.** Click the language button at the top right and choose Français.
 - **Messages that read like sentences.** Load sheets, flight plan notices, airport information and texts to the pilots are easier to read, with aviation short words written out: RWY becomes RUNWAY.
-- **More planes on World.** Planes that give their position in any message you receive, ACARS, VDL2, HF or satellite, take their place on the globe.
+- **More planes on World.** Planes that give their position in an ACARS, VDL2 or HF message you receive take their place on the globe.
 - **Mute button.** One click turns the sound off, another brings it back at the same volume.
 - **Edit any channel.** Click the pencil next to a channel to change its frequency or its name, and go back to the original whenever you want.
 
