@@ -242,6 +242,7 @@ Earlier versions: see the [release notes](https://github.com/jeypnet/KG5ZZB-Radi
 | 🍎 **macOS** 12+, Intel | **1.0.28** | **[RAQIA-SDR-Airband-Scanner-1.0.28-macos-x64.zip](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.28/RAQIA-SDR-Airband-Scanner-1.0.28-macos-x64.zip)** |
 | 🐧 **Linux** 64-bit, with a desktop | **1.0.28** | **[RAQIA-SDR-Airband-Scanner-1.0.28-linux-x64.tar.gz](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.28/RAQIA-SDR-Airband-Scanner-1.0.28-linux-x64.tar.gz)** |
 | 🐧 **Ubuntu, Debian, Linux Mint** (64-bit): installer | **1.0.28** | **[raqia-sdr-airband-scanner_1.0.28_amd64.deb](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-v1.0.28/raqia-sdr-airband-scanner_1.0.28_amd64.deb)** |
+| 🍓 **Raspberry Pi 4 and 5**, 64-bit Raspberry Pi OS with a desktop: installer | **1.0.28 beta 1** | **[raqia-sdr-airband-scanner_1.0.28-beta1_arm64.deb](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-pi-v1.0.28-beta1/raqia-sdr-airband-scanner_1.0.28-beta1_arm64.deb)** |
 | 📱📺 **Android** 8.0+: phone, tablet or Android TV, with USB | **1.0.20** | **[RAQIA-Airband-Android-1.0.20.apk](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/download/airband-android-v1.0.20/RAQIA-Airband-Android-1.0.20.apk)** |
 
 - **Windows:** unzip the whole folder and run `RAQIA-SDR-Airband-Scanner.exe`. A brand-new dongle: press **🔧 Set up dongle** once. If Windows says "Windows protected your PC", click **More info → Run anyway**.
