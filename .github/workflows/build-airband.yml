@@ -90,7 +90,7 @@ jobs:
       - name: Test
         run: |
           grep -rhoP '^\s*public (sealed |partial |static |abstract )*class \K\w+' tests --include=*.cs | sort -u |
-            awk -v p=${{ matrix.part }} 'NR%4==p{printf "%sFullyQualifiedName~.%s.", (n++?"|":""), $1}' > filter.txt
+            awk -v p=${{ matrix.part }} 'NR%4==p{printf "%sFullyQualifiedName~%s.", (n++?"|":""), $1}' > filter.txt
           bash native/rnnoise/build.sh "$PWD/librnnoise.so"
           dotnet build tests/KG5ZZB.AirbandReceiver.Tests -c Release
           cp librnnoise.so tests/KG5ZZB.AirbandReceiver.Tests/bin/Release/net10.0/
