@@ -159,6 +159,7 @@ jobs:
             <key>com.apple.security.cs.allow-jit</key><true/>
             <key>com.apple.security.cs.allow-unsigned-executable-memory</key><true/>
             <key>com.apple.security.cs.disable-library-validation</key><true/>
+            <key>com.apple.security.device.audio-input</key><true/>
           </dict></plist>
           EOF
           for RID in osx-arm64 osx-x64; do
@@ -168,6 +169,7 @@ jobs:
               xargs -0 codesign --force --timestamp --options runtime -s "$IDENTITY"
             codesign --force --timestamp --options runtime --entitlements "$RUNNER_TEMP/app.entitlements" -s "$IDENTITY" "$APP"
             codesign --verify --deep --strict --verbose=2 "$APP"
+            codesign -d --entitlements - "$APP" 2>&1 | grep audio-input
           done
       - name: Notarize with Apple
         env:

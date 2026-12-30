@@ -1,0 +1,184 @@
+name: Build Airband Receiver (Linux ARM64)
+
+# Started by hand only. Builds the ARM64 Linux app and its installer, runs the test suite on ARM64
+# and starts the app on Raspberry Pi OS (no receiver attached).
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Source branch or tag"
+        default: main
+      test_build:
+        description: "Test build number, or \"beta 1\" (empty for a release)"
+        default: ""
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: 1
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04-arm
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: jeypnet/KG5ZZB-SDR-Airband-Receiver-source
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.AIRBAND_SOURCE_KEY }}
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Publish
+        env:
+          TEST_BUILD: ${{ inputs.test_build }}
+        run: |
+          dotnet publish src/KG5ZZB.AirbandReceiver.Desktop -c Release -r linux-arm64 --self-contained true \
+            -p:DebugType=none -p:Edition=Trial -p:TestBuild="$TEST_BUILD" -o out/linux
+          bash native/rnnoise/build.sh out/linux/librnnoise.so
+      - name: Every library is ARM64 and loads with 16 KB memory pages (Raspberry Pi 5)
+        run: |
+          for f in out/linux/*; do
+            readelf -h "$f" >/dev/null 2>&1 || continue
+            readelf -h "$f" | grep -q AArch64 || { echo "FAIL: $f is not ARM64"; exit 1; }
+            for a in $(readelf -lW "$f" | awk '$1=="LOAD"{print $NF}'); do
+              [ $((a)) -ge 16384 ] || { echo "FAIL: $f is aligned to $a"; exit 1; }
+            done
+          done
+          echo "OK"
+      - name: Packages
+        env:
+          TEST_BUILD: ${{ inputs.test_build }}
+        run: |
+          D=pkg/RAQIA-SDR-Airband-Scanner-linux-arm64
+          mkdir -p $D
+          cp -r out/linux/. $D/
+          cp packaging/linux/README-LINUX.txt packaging/linux/60-kg5zzb-rtlsdr.rules packaging/icon-256.png LICENSE THIRD-PARTY-NOTICES.txt $D/
+          chmod +x $D/RAQIA-SDR-Airband-Scanner
+          tar -C pkg -czf RAQIA-SDR-Airband-Scanner-linux-arm64.tar.gz RAQIA-SDR-Airband-Scanner-linux-arm64
+          VERSION=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/KG5ZZB.AirbandReceiver.Desktop/KG5ZZB.AirbandReceiver.Desktop.csproj)
+          ENDING=$(echo "$TEST_BUILD" | tr -d " " | grep -o "^beta[0-9]*" || true)
+          DEB=raqia-sdr-airband-scanner_${VERSION}${ENDING:+-$ENDING}_arm64.deb
+          bash packaging/linux/make-deb.sh out/linux "$DEB" "${ENDING:+~$ENDING}"
+          dpkg-deb --info "$DEB"
+          [ "$(dpkg-deb -f "$DEB" Architecture)" = arm64 ]
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux-arm64
+          retention-days: 1
+          path: |
+            RAQIA-SDR-Airband-Scanner-linux-arm64.tar.gz
+            raqia-sdr-airband-scanner_*_arm64.deb
+
+  tests:
+    name: Tests ${{ matrix.part }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: jeypnet/KG5ZZB-SDR-Airband-Receiver-source
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.AIRBAND_SOURCE_KEY }}
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Test
+        run: |
+          grep -rhoP '^\s*public (sealed |partial |static |abstract )*class \K\w+' tests --include=*.cs | sort -u |
+            awk -v p=${{ matrix.part }} 'NR%4==p{printf "%sFullyQualifiedName~%s.", (n++?"|":""), $1}' > filter.txt
+          bash native/rnnoise/build.sh "$PWD/librnnoise.so"
+          dotnet build tests/KG5ZZB.AirbandReceiver.Tests -c Release
+          cp librnnoise.so tests/KG5ZZB.AirbandReceiver.Tests/bin/Release/net10.0/
+          dotnet test tests/KG5ZZB.AirbandReceiver.Tests -c Release --no-build --filter "$(cat filter.txt)" --logger "trx;LogFileName=t.trx"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: tests-${{ matrix.part }}
+          retention-days: 1
+          path: "**/t.trx"
+
+  raspberry-pi-os:
+    name: Raspberry Pi OS (${{ matrix.name }})
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: current, image: raspios_arm64_latest }
+          - { name: previous, image: raspios_oldstable_arm64_latest }
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: linux-arm64
+      - name: Open the Raspberry Pi OS image
+        run: |
+          curl -sSfL "https://downloads.raspberrypi.com/${{ matrix.image }}" | xz -dT0 > pi.img
+          truncate -s +4G pi.img
+          LOOP=$(sudo losetup -fP --show pi.img)
+          sudo parted -s "$LOOP" resizepart 2 100%
+          sudo partprobe "$LOOP"; sleep 2
+          sudo e2fsck -fy "${LOOP}p2" || [ $? -le 1 ]
+          sudo resize2fs "${LOOP}p2"
+          sudo mkdir -p /mnt/pi && sudo mount "${LOOP}p2" /mnt/pi
+          sudo mkdir -p /mnt/pi/boot/firmware && sudo mount "${LOOP}p1" /mnt/pi/boot/firmware
+          for d in dev dev/pts proc sys; do sudo mount --bind /$d /mnt/pi/$d; done
+          sudo mount -t tmpfs tmpfs /mnt/pi/dev/shm || true
+          sudo rm -f /mnt/pi/etc/resolv.conf; sudo cp -L /etc/resolv.conf /mnt/pi/etc/resolv.conf
+          sudo mkdir -p /mnt/pi/w && sudo cp -r .github *.tar.gz *.deb /mnt/pi/w/
+          grep PRETTY_NAME /mnt/pi/etc/os-release; cat /mnt/pi/etc/rpi-issue || true
+      - name: Installer
+        run: |
+          cat > inst.sh <<'S'
+          set -e
+          cd /w
+          apt-get update -qq
+          echo "Extra packages the installer needs on a fresh system:"
+          apt-get install -s ./raqia-sdr-airband-scanner_*_arm64.deb | grep ^Inst
+          DEBIAN_FRONTEND=noninteractive apt-get install -y ./raqia-sdr-airband-scanner_*_arm64.deb
+          test -x /usr/bin/raqia-sdr-airband-scanner
+          test -f /usr/share/applications/raqia-sdr-airband-scanner.desktop
+          test -f /usr/lib/udev/rules.d/60-kg5zzb-rtlsdr.rules
+          echo "Missing libraries:"; for f in /opt/raqia-sdr-airband-scanner/*.so; do ldd "$f" 2>/dev/null | grep "not found" | sed "s|^|$(basename $f):|" || true; done
+          echo "OK: installed"
+          S
+          sudo cp inst.sh /mnt/pi/w/ && sudo chroot /mnt/pi bash /w/inst.sh
+      - name: Test like a new user
+        run: |
+          sudo sed -i 's/linux-x64/linux-arm64/g' /mnt/pi/w/.github/linux-check/test.sh
+          sudo chroot /mnt/pi env -i HOME=/root PATH=/usr/sbin:/usr/bin:/sbin:/bin LANG=C.UTF-8 \
+            bash -c "cd /w && bash .github/linux-check/test.sh RAQIA-SDR-Airband-Scanner-linux-arm64.tar.gz ${{ matrix.name }}"
+      - name: Start from the menu entry, then remove
+        run: |
+          cat > menu.sh <<'S'
+          export DISPLAY=:98 HOME=$(mktemp -d)
+          Xvfb :98 -screen 0 1280x720x24 >/dev/null 2>&1 & X=$!
+          sleep 3
+          raqia-sdr-airband-scanner > /w/out-${NAME}/stdout-menu.txt 2>&1 & A=$!
+          sleep 20
+          import -window root /w/out-${NAME}/menu-start-720.png
+          kill -0 $A || { echo "FAIL: not running"; exit 1; }
+          grep -m1 "Start:" "$HOME/.config/KG5ZZB-SDR-Airband-Receiver/log.txt"
+          pkill -f /opt/raqia-sdr-airband-scanner; sleep 5; kill $X
+          DEBIAN_FRONTEND=noninteractive apt-get remove -y raqia-sdr-airband-scanner
+          test ! -e /opt/raqia-sdr-airband-scanner/RAQIA-SDR-Airband-Scanner && echo "OK: removed"
+          S
+          sudo cp menu.sh /mnt/pi/w/ && sudo chroot /mnt/pi env NAME=${{ matrix.name }} bash /w/menu.sh
+      - name: Collect
+        if: always()
+        run: sudo cp -r /mnt/pi/w/out-* . && sudo chown -R "$USER" out-* || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: pi-os-${{ matrix.name }}
+          retention-days: 1
+          path: out-*
