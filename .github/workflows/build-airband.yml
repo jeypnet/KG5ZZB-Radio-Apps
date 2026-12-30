@@ -1,6 +1,6 @@
 name: Build Airband Receiver (macOS, Linux)
 
-# Started by hand only. Builds the download edition for macOS and Linux, signs and
+# Started by hand only. Builds the download edition for macOS, signs and
 # notarizes the macOS app, starts each app on a real macOS / Linux machine (no receiver attached)
 # and saves a screenshot.
 on:
@@ -18,85 +18,6 @@ env:
   DOTNET_CLI_TELEMETRY_OPTOUT: 1
 
 jobs:
-  linux:
-    name: Linux app
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          repository: jeypnet/KG5ZZB-SDR-Airband-Receiver-source
-          ref: ${{ inputs.ref }}
-          ssh-key: ${{ secrets.AIRBAND_SOURCE_KEY }}
-          persist-credentials: false
-      - uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: 10.0.x
-      - name: Publish
-        run: >
-          dotnet publish src/KG5ZZB.AirbandReceiver.Desktop -c Release -r linux-x64 --self-contained true
-          -p:DebugType=none -p:Edition=Trial -o out/linux
-      - name: Noise filter library
-        run: bash native/rnnoise/build.sh out/linux/librnnoise.so
-      - name: Smoke test (libusb found, start screen, screenshot)
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq xvfb imagemagick libusb-1.0-0
-          export DISPLAY=:99
-          Xvfb :99 -screen 0 1400x900x24 &
-          sleep 3
-          out/linux/RAQIA-SDR-Airband-Scanner &
-          APP=$!
-          sleep 20
-          import -window root linux-start.png
-          kill $APP || true
-          LOG=$(find "$HOME" -path "*KG5ZZB-SDR-Airband-Receiver/log.txt" 2>/dev/null | head -1)
-          grep -q "Waiting for your SDR dongle" "$LOG"
-          ! grep -q "library is missing" "$LOG"
-      - name: Package
-        run: |
-          mkdir -p pkg/RAQIA-SDR-Airband-Scanner-linux-x64
-          cp -r out/linux/. pkg/RAQIA-SDR-Airband-Scanner-linux-x64/
-          cp packaging/linux/README-LINUX.txt packaging/linux/60-kg5zzb-rtlsdr.rules packaging/icon-256.png LICENSE THIRD-PARTY-NOTICES.txt pkg/RAQIA-SDR-Airband-Scanner-linux-x64/
-          chmod +x pkg/RAQIA-SDR-Airband-Scanner-linux-x64/RAQIA-SDR-Airband-Scanner
-          tar -C pkg -czf RAQIA-SDR-Airband-Scanner-linux-x64.tar.gz RAQIA-SDR-Airband-Scanner-linux-x64
-      - name: Debian package
-        run: |
-          if [ ! -f packaging/linux/make-deb.sh ]; then echo "No .deb recipe in this source version"; exit 0; fi
-          VERSION=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/KG5ZZB.AirbandReceiver.Desktop/KG5ZZB.AirbandReceiver.Desktop.csproj)
-          DEB=raqia-sdr-airband-scanner_${VERSION}_amd64.deb
-          bash packaging/linux/make-deb.sh out/linux "$DEB"
-          sudo apt-get install -y -qq desktop-file-utils
-          desktop-file-validate packaging/linux/deb/raqia-sdr-airband-scanner.desktop
-          sudo apt-get install -y "./$DEB"
-          test -x /usr/bin/raqia-sdr-airband-scanner
-          test -f /usr/share/applications/raqia-sdr-airband-scanner.desktop
-          test -f /usr/share/icons/hicolor/256x256/apps/raqia-sdr-airband-scanner.png
-          test -f /usr/lib/udev/rules.d/60-kg5zzb-rtlsdr.rules
-          rm -rf "$HOME/.config/KG5ZZB-SDR-Airband-Receiver"
-          export DISPLAY=:99
-          raqia-sdr-airband-scanner &
-          APP=$!
-          sleep 20
-          import -window root linux-deb-start.png
-          kill $APP || true
-          LOG=$(find "$HOME" -path "*KG5ZZB-SDR-Airband-Receiver/log.txt" 2>/dev/null | head -1)
-          grep -q "Waiting for your SDR dongle" "$LOG"
-          ! grep -q "library is missing" "$LOG"
-          sudo apt-get remove -y raqia-sdr-airband-scanner
-          test ! -e /opt/raqia-sdr-airband-scanner/RAQIA-SDR-Airband-Scanner
-          test ! -e /usr/share/applications/raqia-sdr-airband-scanner.desktop
-          sudo apt-get install -y "./$DEB"
-          dpkg-deb --info "$DEB"
-      - uses: actions/upload-artifact@v7
-        with:
-          name: linux-x64
-          retention-days: 1
-          path: |
-            RAQIA-SDR-Airband-Scanner-linux-x64.tar.gz
-            raqia-sdr-airband-scanner_*_amd64.deb
-            linux-start.png
-            linux-deb-start.png
-
   macos:
     name: macOS app
     runs-on: macos-latest
@@ -110,6 +31,11 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
+      - name: Receiver tests on macOS
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          dotnet test tests/KG5ZZB.AirbandReceiver.Tests -c Release --filter "FullyQualifiedName~AirspyHfTests" --logger "console;verbosity=normal" 2>&1 | grep -E "Passed|Failed|Total|error CS|Assert|Actual|Range"
       - name: Publish and make the .app bundles
         run: |
           VERSION=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/KG5ZZB.AirbandReceiver.Desktop/KG5ZZB.AirbandReceiver.Desktop.csproj)
@@ -159,6 +85,7 @@ jobs:
             <key>com.apple.security.cs.allow-jit</key><true/>
             <key>com.apple.security.cs.allow-unsigned-executable-memory</key><true/>
             <key>com.apple.security.cs.disable-library-validation</key><true/>
+            <key>com.apple.security.device.audio-input</key><true/>
           </dict></plist>
           EOF
           for RID in osx-arm64 osx-x64; do
@@ -202,6 +129,17 @@ jobs:
           LOG=$(find "$HOME" -path "*KG5ZZB-SDR-Airband-Receiver/log.txt" 2>/dev/null | head -1)
           grep -q "Waiting for your SDR dongle" "$LOG"
           ! grep -q "library is missing" "$LOG"
+          head -5 "$LOG"
+          rm "$LOG"
+          softwareupdate --install-rosetta --agree-to-license || true
+          BIN="pkg/osx-x64/RAQIA SDR Airband Scanner.app/Contents/MacOS/RAQIA-SDR-Airband-Scanner"
+          arch -x86_64 "$BIN" &
+          APP=$!; sleep 40
+          screencapture -x macos-x64-start.png || true
+          kill $APP || true
+          grep -q "Waiting for your SDR dongle" "$LOG"
+          ! grep -q "library is missing" "$LOG"
+          codesign -d --entitlements - "pkg/osx-arm64/RAQIA SDR Airband Scanner.app" 2>&1 | grep -A1 audio-input
       - uses: actions/upload-artifact@v7
         with:
           name: macos
@@ -210,3 +148,4 @@ jobs:
             RAQIA-SDR-Airband-Scanner-macos-arm64.zip
             RAQIA-SDR-Airband-Scanner-macos-x64.zip
             macos-start.png
+            macos-x64-start.png
