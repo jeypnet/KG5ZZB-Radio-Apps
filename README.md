@@ -15,7 +15,7 @@ all from your own antenna, offline, in one app.
 
 <a href="https://raqiasdr.com/updates?from=github"><img src="docs/images/email-updates-signup.png" alt="Get new versions by email" width="100%"></a>
 
-[![Support](https://img.shields.io/badge/💬_Report_a_problem-555?style=for-the-badge)](https://raqiasdr.com/support) [![Connect on LinkedIn](https://img.shields.io/badge/Connect_on_LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/jeypnet/)
+[![Watch the video](https://img.shields.io/badge/▶_Watch_the_video_tour-0369A1?style=for-the-badge)](https://www.youtube.com/watch?v=goeztXP14rk) [![Support](https://img.shields.io/badge/💬_Report_a_problem-555?style=for-the-badge)](https://raqiasdr.com/support) [![Connect on LinkedIn](https://img.shields.io/badge/Connect_on_LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/jeypnet/)
 <br>
 Windows · macOS · Linux · Android phones, tablets & TV · English · Français (Windows, macOS, Linux) · Español · 中文 · 日本語 · no install · [release notes](https://github.com/jeypnet/KG5ZZB-Radio-Apps/releases/tag/airband-v1.0.28)
 
