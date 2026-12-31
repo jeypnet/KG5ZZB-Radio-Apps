@@ -9,6 +9,13 @@ on:
       ref:
         description: "Source branch or tag"
         default: main
+      only_macos:
+        description: "Build only the macOS app"
+        type: boolean
+        default: false
+      test_build:
+        description: "Test build number (empty for a release)"
+        default: ""
 
 permissions:
   contents: read
@@ -20,6 +27,7 @@ env:
 jobs:
   linux:
     name: Linux app
+    if: ${{ !inputs.only_macos }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -111,6 +119,8 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - name: Publish and make the .app bundles
+        env:
+          TEST_BUILD: ${{ inputs.test_build }}
         run: |
           VERSION=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/KG5ZZB.AirbandReceiver.Desktop/KG5ZZB.AirbandReceiver.Desktop.csproj)
           mkdir -p icon.iconset
@@ -123,10 +133,11 @@ jobs:
           iconutil -c icns icon.iconset -o icon.icns
           for RID in osx-arm64 osx-x64; do
             dotnet publish src/KG5ZZB.AirbandReceiver.Desktop -c Release -r $RID --self-contained true \
-              -p:DebugType=none -p:Edition=Trial -o out/$RID
+              -p:DebugType=none -p:Edition=Trial ${TEST_BUILD:+-p:TestBuild=$TEST_BUILD} -o out/$RID
             ARCHFLAG=$([ "$RID" = osx-arm64 ] && echo arm64 || echo x86_64)
             bash native/rnnoise/build.sh out/$RID/librnnoise.dylib -arch $ARCHFLAG -mmacosx-version-min=12.0
             bash native/libusb/build-macos.sh out/$RID/libusb-1.0.0.dylib $ARCHFLAG
+            if [ -f native/airspy/build-macos.sh ]; then bash native/airspy/build-macos.sh out/$RID/libairspy.dylib $ARCHFLAG out/$RID/libusb-1.0.0.dylib; fi
             if [ -f native/openal/build-macos.sh ]; then bash native/openal/build-macos.sh out/$RID/libopenal.dylib $ARCHFLAG; fi
             APP="pkg/$RID/RAQIA SDR Airband Scanner.app"
             mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
@@ -195,7 +206,7 @@ jobs:
       - name: Smoke test (libusb found, start screen, screenshot)
         run: |
           # The app ships its own libusb; make sure no Homebrew copy is used instead.
-          brew uninstall --ignore-dependencies libusb 2>/dev/null || true
+          brew uninstall --ignore-dependencies libusb airspy 2>/dev/null || true
           BIN="pkg/osx-arm64/RAQIA SDR Airband Scanner.app/Contents/MacOS/RAQIA-SDR-Airband-Scanner"
           "$BIN" &
           APP=$!; sleep 20
@@ -204,6 +215,11 @@ jobs:
           LOG=$(find "$HOME" -path "*KG5ZZB-SDR-Airband-Receiver/log.txt" 2>/dev/null | head -1)
           grep -q "Waiting for your SDR dongle" "$LOG"
           ! grep -q "library is missing" "$LOG"
+          grep -E "lib(airspy|usb|hydrasdr)|USB library" "$LOG" || true
+          if [ -f "$(dirname "$BIN")/libairspy.dylib" ]; then
+            grep -q "libairspy loaded from .*RAQIA SDR Airband Scanner.app" "$LOG"
+            [ "$(grep -c "USB library kept ready" "$LOG")" = 1 ]
+          fi
       - uses: actions/upload-artifact@v7
         with:
           name: macos
